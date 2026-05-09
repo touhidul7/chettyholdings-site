@@ -21,6 +21,7 @@ const MANDATE_LABELS: Record<string, string> = {
   "technology-infrastructure": "Technology infrastructure",
   manufacturing: "Manufacturing",
   advisory: "Advisory",
+  "real-estate": "Real estate",
   other: "Other",
 };
 

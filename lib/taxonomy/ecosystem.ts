@@ -1,5 +1,5 @@
 /**
- * Shared taxonomy: five ecosystem tiles + /request mandate multi-select (+ Other on form only).
+ * Shared taxonomy: ecosystem tiles + /request mandate multi-select (+ Other on form only).
  * @see docs/DECISION-TREES/website-v1-spec.md — Ecosystem & mandate vocabulary
  */
 
@@ -8,7 +8,8 @@ export type EcosystemCategoryId =
   | "sports-media-ip"
   | "technology-infrastructure"
   | "manufacturing"
-  | "advisory";
+  | "advisory"
+  | "real-estate";
 
 /** Short labels for the introduction form (matches spec). “Other” is form-only — not listed here. */
 export const MANDATE_FORM_LABELS: Record<EcosystemCategoryId, string> = {
@@ -17,6 +18,7 @@ export const MANDATE_FORM_LABELS: Record<EcosystemCategoryId, string> = {
   "technology-infrastructure": "Technology infrastructure",
   manufacturing: "Manufacturing",
   advisory: "Advisory",
+  "real-estate": "Real estate",
 };
 
 /**
@@ -57,5 +59,11 @@ export const ECOSYSTEM_TILES: {
     title: "Advisory & execution",
     description:
       "Internal and external advisory capacity for execution, brand, and scaling support.",
+  },
+  {
+    id: "real-estate",
+    title: "Real estate",
+    description:
+      "Physical footprint and development aligned with operating brands and long-term asset strategy.",
   },
 ];

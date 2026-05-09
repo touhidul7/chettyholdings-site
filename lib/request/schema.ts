@@ -36,6 +36,7 @@ export const MANDATE_OPTIONS = [
   "technology-infrastructure",
   "manufacturing",
   "advisory",
+  "real-estate",
   "other",
 ] as const;
 
