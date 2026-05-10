@@ -115,7 +115,7 @@ export async function submitRequestAction(
     ip,
   });
 
-  redirect("/request?sent=1");
+  redirect("/?sent=1");
 }
 
 async function getRequestIp(): Promise<string | undefined> {

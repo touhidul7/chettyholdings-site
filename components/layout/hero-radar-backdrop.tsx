@@ -12,6 +12,7 @@ import {
 import {
   HERO_RADAR_PLACEMENTS,
   HERO_RADAR_SILOS,
+  heroRadarPlacementEffectiveAngleDeg,
 } from "@/components/layout/hero-radar-silos";
 import { angularDistanceDeg } from "@/lib/radar-sweep-utils";
 import type { EcosystemCategoryId } from "@/lib/taxonomy/ecosystem";
@@ -30,7 +31,7 @@ const ROW_DELAY_START = 0.15;
 /** How close the sweep bearing must be to a silo (degrees) to count as a pass */
 const SWEEP_HIT_THRESHOLD_DEG = 7;
 /** How long a silo stays highlighted after a pass */
-const SWEEP_FLASH_MS = 2800;
+const SWEEP_FLASH_MS = 3800;
 
 const SILO_BY_ID = Object.fromEntries(
   HERO_RADAR_SILOS.map((s) => [s.id, s]),
@@ -67,7 +68,8 @@ export function HeroRadarBackdrop() {
 
       for (const p of HERO_RADAR_PLACEMENTS) {
         const b = bearing + (p.hitBearingAdjustDeg ?? 0);
-        if (angularDistanceDeg(b, p.angleDeg) < SWEEP_HIT_THRESHOLD_DEG) {
+        const placementBearing = heroRadarPlacementEffectiveAngleDeg(p);
+        if (angularDistanceDeg(b, placementBearing) < SWEEP_HIT_THRESHOLD_DEG) {
           flashUntilRef.current[p.key] = now + SWEEP_FLASH_MS;
         }
       }
@@ -125,22 +127,26 @@ export function HeroRadarBackdrop() {
               const rad = (placement.angleDeg * Math.PI) / 180;
               const x = radiusRem * Math.cos(rad);
               const y = radiusRem * Math.sin(rad);
+              const ox = placement.offsetPx?.x ?? 0;
+              const oy = placement.offsetPx?.y ?? 0;
+              const translateExtra =
+                ox !== 0 || oy !== 0 ? ` translate(${ox}px, ${oy}px)` : "";
               return (
                 <div
                   key={placement.key}
                   className="pointer-events-none absolute left-1/2 top-1/2"
                   style={{
-                    transform: `translate(-50%, -50%) translate(${x}rem, ${y}rem)`,
+                    transform: `translate(-50%, -50%) translate(${x}rem, ${y}rem)${translateExtra}`,
                   }}
                 >
                   <IconContainer
                     delay={ROW_DELAY_START + i * 0.08}
-                    text={silo.title}
                     tone="light"
+                    showLabel={false}
                     sweepHighlight={litKeys.has(placement.key)}
                     icon={
                       <silo.Icon
-                        className="h-8 w-8 text-neutral-600"
+                        className="h-8 w-8 text-neutral-400"
                         aria-hidden
                       />
                     }

@@ -5,24 +5,28 @@
 
 export type EcosystemCategoryId =
   | "consumer-brands"
+  | "consumer-expansion"
   | "sports-media-ip"
   | "technology-infrastructure"
   | "manufacturing"
+  | "supply-integration"
   | "advisory"
   | "real-estate";
 
 /** Short labels for the introduction form (matches spec). “Other” is form-only — not listed here. */
 export const MANDATE_FORM_LABELS: Record<EcosystemCategoryId, string> = {
   "consumer-brands": "Consumer brands",
+  "consumer-expansion": "Consumer expansion",
   "sports-media-ip": "Sports / media IP",
   "technology-infrastructure": "Technology infrastructure",
   manufacturing: "Manufacturing",
+  "supply-integration": "Supply integration",
   advisory: "Advisory",
   "real-estate": "Real estate",
 };
 
 /**
- * Five ecosystem tiles (no "Other"). Display titles may be more descriptive than form labels.
+ * Ecosystem tiles (no "Other"). Display titles may be more descriptive than form labels.
  * TODO: align copy with design guidelines and legal review.
  */
 export const ECOSYSTEM_TILES: {
@@ -35,6 +39,12 @@ export const ECOSYSTEM_TILES: {
     title: "Consumer brands",
     description:
       "CPG and consumer-facing brands with owned product and distribution narratives.",
+  },
+  {
+    id: "consumer-expansion",
+    title: "Consumer expansion",
+    description:
+      "Route-to-market scale and geographic reach that extend core consumer assets.",
   },
   {
     id: "sports-media-ip",
@@ -53,6 +63,12 @@ export const ECOSYSTEM_TILES: {
     title: "Manufacturing",
     description:
       "Vertically integrated production and supply capabilities aligned with brand scale.",
+  },
+  {
+    id: "supply-integration",
+    title: "Supply integration",
+    description:
+      "Aligned planning across technology platforms and manufacturing capacity for resilient execution.",
   },
   {
     id: "advisory",

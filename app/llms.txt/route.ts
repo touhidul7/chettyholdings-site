@@ -10,10 +10,7 @@ export async function GET() {
 
 Selective platform capital — GP/LP-centric holdings platform. Public site is qualitative only; no offering or securities solicitation here.
 
-- Partnership: ${base}/partnership
-- Ecosystem (category overview): ${base}/ecosystem
-
-For introduction requests, use the site navigation to /request (not summarized here to avoid drift from the live form).
+For introduction requests, see the form section at the bottom of the home page (${base}/#introduction-request).
 `;
 
   return new Response(text, {

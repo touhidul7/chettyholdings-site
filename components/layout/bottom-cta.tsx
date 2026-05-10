@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
 
 export function BottomCta() {
   return (
@@ -7,12 +7,9 @@ export function BottomCta() {
         <p className="text-sm font-medium text-neutral-900">
           Explore a strategic partnership with Chetty Holdings.
         </p>
-        <Link
-          href="/request"
-          className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800"
-        >
+        <IntroductionRequestLink className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800">
           Request an introduction
-        </Link>
+        </IntroductionRequestLink>
       </div>
     </section>
   );

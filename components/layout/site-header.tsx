@@ -1,9 +1,9 @@
 import Link from "next/link";
 
+import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
+
 const nav = [
   { href: "/platform", label: "Platform" },
-  { href: "/partnership", label: "Partnership" },
-  { href: "/ecosystem", label: "Ecosystem" },
   { href: "/people", label: "People" },
 ] as const;
 
@@ -24,12 +24,9 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link
-            href="/request"
-            className="rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-800"
-          >
+          <IntroductionRequestLink className="rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-800">
             Request an introduction
-          </Link>
+          </IntroductionRequestLink>
         </nav>
         <details className="relative md:hidden">
           <summary className="cursor-pointer list-none rounded-md border border-neutral-200 px-3 py-2 text-sm">
@@ -48,12 +45,9 @@ export function SiteHeader() {
                 </li>
               ))}
             </ul>
-            <Link
-              href="/request"
-              className="mt-3 block rounded-md bg-neutral-900 px-3 py-2 text-center text-sm font-medium text-white"
-            >
+            <IntroductionRequestLink className="mt-3 block rounded-md bg-neutral-900 px-3 py-2 text-center text-sm font-medium text-white">
               Request an introduction
-            </Link>
+            </IntroductionRequestLink>
           </div>
         </details>
       </div>

@@ -32,9 +32,11 @@ export const CHECK_SIZE_BAND_OPTIONS = [
 
 export const MANDATE_OPTIONS = [
   "consumer-brands",
+  "consumer-expansion",
   "sports-media-ip",
   "technology-infrastructure",
   "manufacturing",
+  "supply-integration",
   "advisory",
   "real-estate",
   "other",

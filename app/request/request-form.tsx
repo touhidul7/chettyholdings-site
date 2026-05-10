@@ -17,9 +17,11 @@ import {
 
 const MANDATE_LABELS: Record<string, string> = {
   "consumer-brands": "Consumer brands",
+  "consumer-expansion": "Consumer expansion",
   "sports-media-ip": "Sports / media IP",
   "technology-infrastructure": "Technology infrastructure",
   manufacturing: "Manufacturing",
+  "supply-integration": "Supply integration",
   advisory: "Advisory",
   "real-estate": "Real estate",
   other: "Other",

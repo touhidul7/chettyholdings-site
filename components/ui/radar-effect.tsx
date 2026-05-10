@@ -136,10 +136,11 @@ const HIGHLIGHT_OUT = { duration: 2.35, ease: [0.22, 1, 0.36, 1] as const };
 const lightCardVariants = {
   idle: {
     borderWidth: 2,
+    /** Tailwind neutral-200 — matches radar ring strokes */
     borderColor: "rgb(229, 231, 235)",
-    backgroundColor: "rgba(255, 255, 255, 0.95)",
+    backgroundColor: "rgba(250, 250, 250, 0.94)",
     boxShadow:
-      "0 1px 2px 0 rgb(0 0 0 / 0.05), 0 0 20px 8px color-mix(in srgb, var(--background, #fafafa) 55%, transparent)",
+      "0 1px 2px 0 rgb(0 0 0 / 0.04), 0 0 16px 6px color-mix(in srgb, var(--background, #fafafa) 50%, transparent)",
     transition: HIGHLIGHT_OUT,
   },
   highlight: {
@@ -176,6 +177,7 @@ export const IconContainer = ({
   delay,
   tone = "dark",
   sweepHighlight = false,
+  showLabel = true,
 }: {
   icon?: React.ReactNode;
   text?: string;
@@ -184,13 +186,16 @@ export const IconContainer = ({
   tone?: "dark" | "light";
   /** Brief pulse when the radar sweep passes this item */
   sweepHighlight?: boolean;
+  /** When false, only the icon card is shown (e.g. hero radar silos). */
+  showLabel?: boolean;
 }) => {
   const cardVariants = tone === "light" ? lightCardVariants : darkCardVariants;
   const cardState =
     tone === "light" ? (sweepHighlight ? "highlight" : "idle") : "idle";
-  const iconColorLight = sweepHighlight ? "#0284c7" : "#52525b";
+  /** Idle: neutral-400 — light gray in family with neutral-200 borders */
+  const iconColorLight = sweepHighlight ? "#0284c7" : "#a3a3a3";
   const iconColorDark = "#475569";
-  const labelColorLight = sweepHighlight ? "#0369a1" : "#404040";
+  const labelColorLight = sweepHighlight ? "#0369a1" : "#a3a3a3";
 
   const chromaTransition =
     tone === "light" && sweepHighlight ? HIGHLIGHT_IN : HIGHLIGHT_OUT;
@@ -242,25 +247,27 @@ export const IconContainer = ({
           )}
         </motion.span>
       </motion.div>
-      <div className="hidden max-w-[11rem] px-1 md:block">
-        {tone === "light" ? (
-          <motion.div
-            className="truncate text-center text-xs font-semibold leading-none [text-shadow:0_0_10px_var(--background),0_0_20px_var(--background),0_0_32px_color-mix(in_srgb,var(--background)_85%,transparent)]"
-            animate={{ color: labelColorLight }}
-            transition={chromaTransition}
-            title={text}
-          >
-            {text || "Web Development"}
-          </motion.div>
-        ) : (
-          <div
-            className="truncate text-center text-xs font-semibold leading-none text-slate-400"
-            title={text}
-          >
-            {text || "Web Development"}
-          </div>
-        )}
-      </div>
+      {showLabel ? (
+        <div className="hidden max-w-[11rem] px-1 md:block">
+          {tone === "light" ? (
+            <motion.div
+              className="truncate text-center text-xs font-semibold leading-none [text-shadow:0_0_10px_var(--background),0_0_20px_var(--background),0_0_32px_color-mix(in_srgb,var(--background)_85%,transparent)]"
+              animate={{ color: labelColorLight }}
+              transition={chromaTransition}
+              title={text}
+            >
+              {text || "Web Development"}
+            </motion.div>
+          ) : (
+            <div
+              className="truncate text-center text-xs font-semibold leading-none text-slate-400"
+              title={text}
+            >
+              {text || "Web Development"}
+            </div>
+          )}
+        </div>
+      ) : null}
     </motion.div>
   );
 };

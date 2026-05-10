@@ -6,8 +6,6 @@ import { getSiteUrl } from "@/lib/config/site";
 const PATHS = [
   "/",
   "/platform",
-  "/partnership",
-  "/ecosystem",
   "/people",
   "/privacy",
   "/disclosures",
