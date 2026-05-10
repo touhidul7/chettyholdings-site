@@ -1,6 +1,5 @@
 import { Suspense, type CSSProperties } from "react";
 
-import { BottomCta } from "@/components/layout/bottom-cta";
 import { HomeHeroCarousel } from "@/components/layout/home-hero-carousel";
 import { HomeIntroductionRequestSection } from "@/components/layout/home-introduction-request-section";
 import { HomePartnershipSection } from "@/components/layout/home-partnership-section";
@@ -90,8 +89,6 @@ export default async function HomePage({
           success={success}
           turnstileSiteKey={process.env.TURNSTILE_SITE_KEY}
         />
-
-        <BottomCta />
       </main>
       <SiteFooter />
     </div>

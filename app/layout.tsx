@@ -21,6 +21,10 @@ export const metadata: Metadata = {
     default: "Chetty Holdings",
     template: "%s · Chetty Holdings",
   },
+  icons: {
+    icon: [{ url: "/logos/chetty-holdings-short.png", type: "image/png" }],
+    apple: "/logos/chetty-holdings-short.png",
+  },
   description:
     "Selective platform capital for Chetty Holdings — GP/LP-centric holdings platform.",
   openGraph: {

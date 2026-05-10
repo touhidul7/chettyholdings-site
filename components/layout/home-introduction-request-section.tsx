@@ -22,12 +22,12 @@ export function HomeIntroductionRequestSection({
           Request an introduction
         </h2>
         <p className="mt-4 text-sm text-neutral-600">
-          One line on privacy / data use + implicit consent by submitting (final
-          copy TBD). Link:{" "}
+          We use what you submit to respond to your introduction request and as
+          described in our{" "}
           <Link href="/privacy" className="underline underline-offset-2">
             Privacy
-          </Link>
-          .
+          </Link>{" "}
+          notice.
         </p>
 
         {success ? (

@@ -1,20 +1,24 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useState } from "react";
 
 import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
 
+/** Native dimensions of wordmark assets under `public/logos/`. */
+const LOGO_WORDMARK = { width: 1163, height: 358 } as const;
+
 /** Matches fixed header height + safe offset for main content (see `py-4` in header). */
-export const SITE_HEADER_TOP_OFFSET_CLASS = "pt-14";
+export const SITE_HEADER_TOP_OFFSET_CLASS = "pt-20 md:pt-24";
 
 /**
  * Home hero only: clears the fixed nav plus extra vertical offset for the headline.
  * Keep `min-h` on `#home-hero` bumped by the same `theme(spacing.*)` at each breakpoint
  * so padding does not shrink the hero (border-box `min-height`).
  */
-export const SITE_HEADER_HERO_TOP_CLASS = "pt-20 md:pt-24";
+export const SITE_HEADER_HERO_TOP_CLASS = "pt-32 md:pt-36";
 
 const nav = [
   { href: "/platform", label: "Platform" },
@@ -76,11 +80,23 @@ export function SiteHeader() {
           href="/"
           className={
             overlayOnHero
-              ? "text-sm font-semibold tracking-tight text-neutral-50"
-              : "text-sm font-semibold tracking-tight text-neutral-900"
+              ? "flex shrink-0 items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              : "flex shrink-0 items-center rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
           }
+          aria-label="Chetty Holdings home"
         >
-          Chetty Holdings
+          <Image
+            src={
+              overlayOnHero
+                ? "/logos/chetty-holdings-dark.png"
+                : "/logos/chetty-holdings-light.png"
+            }
+            alt="Chetty Holdings"
+            width={LOGO_WORDMARK.width}
+            height={LOGO_WORDMARK.height}
+            className="h-11 w-auto md:h-14"
+            priority
+          />
         </Link>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
           {nav.map((item) => (

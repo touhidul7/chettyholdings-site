@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 
 import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
@@ -8,55 +9,72 @@ import { useEffect, useState } from "react";
 
 const SLIDES = [
   {
-    key: "pharmovate",
-    title: "Revolutionizing Oncology.",
+    key: "cubed-biotech",
+    title: "Precision psychedelics: natural APIs, novel chemistry, therapeutic access.",
     description: (
       <>
         <span className="underline decoration-neutral-300 decoration-1 underline-offset-2">
-          PharmoVate
+          Cubed Biotech
         </span>{" "}
-        is developing next-generation targeted therapies to improve patient
-        outcomes in rare blood cancers. Their lead compound is currently in
-        Phase II clinical trials.
+        is a licensed Canadian psychedelic biotech with an ~18,700 sq ft GMP-grade
+        facility in Montreal. It manufactures natural entheogen APIs under cGMP (including
+        psilocybin, mescaline, and DMT), advances a pipeline of non-hallucinogenic
+        hybrid molecules such as lead candidate CB-002 &ldquo;Ocelot,&rdquo; and is
+        developing Voyage Therapeutics for medically supervised care in regulated
+        environments.
       </>
     ),
-    investmentLine: "Chetty Holdings invested at Series A in 2019.",
-    placeholderTone: "from-neutral-200 to-neutral-300",
-    placeholderCaption: "Placeholder — PharmoVate",
+    investmentLine:
+      "Life sciences: vertically integrated supply chain, R&D, and clinical deployment.",
+    imageSrc: "/spotlight-imgs/biotechcubed.png",
+    placeholderCaption: "Cubed Biotech",
   },
   {
     key: "afl-ip",
-    title: "The Future of Arena Sports.",
+    title: "The Arena Football League revival: one complete 2024 season.",
     description: (
       <>
-        Managing the global intellectual property rights for the{" "}
+        The 2024{" "}
         <span className="underline decoration-neutral-300 decoration-1 underline-offset-2">
           Arena Football League
+        </span>{" "}
+        was a professional indoor league that revived the AFL brand after G6 Sports
+        Group acquired the trademarks out of the previous league&apos;s bankruptcy.
+        It opened with sixteen teams (including clubs merged in from Champions Indoor
+        Football), navigated a midseason leadership change, and finished with
+        ArenaBowl XXXIII in East Rutherford, New Jersey, where the Billings
+        Outlaws beat the Albany Firebirds 46-41 before franchises reorganized as{" "}
+        <span className="underline decoration-neutral-300 decoration-1 underline-offset-2">
+          Arena Football One
         </span>
-        , we are expanding the league&apos;s reach through digital media
-        partnerships and international exhibition tours.
+        .
       </>
     ),
-    investmentLine: "Chetty Holdings invested at Growth Stage in 2021.",
-    placeholderTone: "from-neutral-300 to-neutral-400",
-    placeholderCaption: "Placeholder — AFL IP",
+    investmentLine:
+      "Chris Chetty chaired G6 Sports Group, trademark holder for the AFL relaunch.",
+    imageSrc: "/spotlight-imgs/arenafootball.png",
+    placeholderCaption: "Arena Football League (2024)",
   },
   {
     key: "crafted",
-    title: "Artisanal Quality, Scaled.",
+    title: "Canada's original hot sauce brand: small batch, big flavour.",
     description: (
       <>
         <span className="underline decoration-neutral-300 decoration-1 underline-offset-2">
-          Crafted By Chetty&apos;s
+          Crafted by Chetty&apos;s
         </span>{" "}
-        is a premium condiment brand focusing on organic, locally sourced
-        ingredients. It is currently stocked in over 500 boutique grocers
-        nationwide.
+        is a small-batch hot sauce company built on a twenty-year Canadian-Caribbean
+        recipe legacy and clean, all-natural ingredients. The lineup includes
+        signature sauces such as Original, Lime, and Garlic; award wins include
+        first place at the 2020 Canadian Hot Sauce Awards (Original) and the 2020
+        Royal Ontario Winter Fair (Garlic), with bundles, retail partners, and
+        direct-to-consumer shopping online.
       </>
     ),
-    investmentLine: "Chetty Holdings invested at Seed in 2022.",
-    placeholderTone: "from-neutral-100 to-neutral-200",
-    placeholderCaption: "Placeholder — Crafted By Chetty's",
+    investmentLine:
+      "Consumer CPG: flagship sauce brand with retail, partners, and e-commerce.",
+    imageSrc: "/spotlight-imgs/craftedbychettys.webp",
+    placeholderCaption: "Crafted by Chetty's",
   },
 ] as const;
 
@@ -106,7 +124,7 @@ export function PortfolioSpotlightCarousel() {
                     href="/platform"
                     className="text-sm font-medium text-neutral-900 underline-offset-4 hover:underline"
                   >
-                    View thesis
+                    View platform thesis
                   </Link>
                 </div>
               </motion.div>
@@ -117,8 +135,6 @@ export function PortfolioSpotlightCarousel() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={slide.key}
-                role="img"
-                aria-label={slide.placeholderCaption}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -126,10 +142,18 @@ export function PortfolioSpotlightCarousel() {
                   duration: reducedMotion ? 0 : 0.35,
                   ease: "easeOut",
                 }}
-                className={`relative aspect-[4/5] w-full bg-gradient-to-br ${slide.placeholderTone} rounded-none border border-neutral-300/80`}
+                className="relative aspect-[4/5] w-full overflow-hidden rounded-none border border-neutral-300/80 bg-neutral-200"
               >
-                <div className="flex h-full flex-col justify-end p-4 md:p-5">
-                  <p className="text-xs font-medium uppercase tracking-wide text-neutral-600">
+                <Image
+                  src={slide.imageSrc}
+                  alt={slide.placeholderCaption}
+                  fill
+                  sizes="(max-width: 768px) 100vw, min(26rem, 42vw)"
+                  className="object-cover object-center"
+                  priority={slide.key === "cubed-biotech"}
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col justify-end bg-gradient-to-t from-black/55 via-black/20 to-transparent p-4 pt-12 md:p-5 md:pt-16">
+                  <p className="text-xs font-medium uppercase tracking-wide text-white">
                     {slide.placeholderCaption}
                   </p>
                 </div>

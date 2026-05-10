@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { HiArrowRight } from "react-icons/hi2";
 
@@ -12,24 +13,21 @@ const SLIDES = [
     title: "Who we are",
     description:
       "Selective LP/GP platform: disciplined allocation across owned IP, rails, and silos that reinforce one another.",
-    placeholderTone: "from-neutral-200 to-neutral-300",
-    placeholderCaption: "Placeholder — platform",
+    imageSrc: "/home-imgs/who-we-are.webp",
   },
   {
     key: "who-partners",
     title: "Who partners with us",
     description:
       "Strategic GPs and LPs with networks and operating insight — not passive capital. Details stay in process.",
-    placeholderTone: "from-neutral-300 to-neutral-400",
-    placeholderCaption: "Placeholder — partnership",
+    imageSrc: "/home-imgs/who-partners.webp",
   },
   {
     key: "why-chetty",
     title: "Why choose Chetty Holdings",
     description:
       "Cross-silo leverage and long-horizon outcomes — introductions when mandate and thesis align.",
-    placeholderTone: "from-neutral-100 to-neutral-200",
-    placeholderCaption: "Placeholder — outcomes",
+    imageSrc: "/home-imgs/why-choose.png",
   },
 ] as const;
 
@@ -57,8 +55,6 @@ export function HomeHeroCarousel() {
             <AnimatePresence mode="sync" initial={false}>
               <motion.div
                 key={SLIDES[active].key}
-                role="img"
-                aria-label={SLIDES[active].placeholderCaption}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -66,13 +62,16 @@ export function HomeHeroCarousel() {
                   duration: reducedMotion ? 0 : 0.45,
                   ease: "easeInOut",
                 }}
-                className={`absolute inset-0 h-full min-h-full bg-gradient-to-br ${SLIDES[active].placeholderTone}`}
+                className="absolute inset-0 h-full min-h-full overflow-hidden border border-neutral-300/80 bg-neutral-200"
               >
-                <div className="flex h-full flex-col justify-end border border-neutral-300/80 p-4">
-                  <p className="text-xs font-medium uppercase tracking-wide text-neutral-600">
-                    {SLIDES[active].placeholderCaption}
-                  </p>
-                </div>
+                <Image
+                  src={SLIDES[active].imageSrc}
+                  alt={SLIDES[active].title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, min(26rem, 44vw)"
+                  className="object-cover object-center"
+                  priority={active === 0}
+                />
               </motion.div>
             </AnimatePresence>
           </div>

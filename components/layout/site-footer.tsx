@@ -25,7 +25,7 @@ export function SiteFooter() {
         </div>
         <p className="mt-6 text-sm text-neutral-500">We read every inquiry.</p>
         <p className="mt-4 text-xs text-neutral-400">
-          © {new Date().getFullYear()} Chetty Holdings — legal entity line TBD (counsel).
+          © {new Date().getFullYear()} Chetty Holdings
         </p>
       </div>
     </footer>

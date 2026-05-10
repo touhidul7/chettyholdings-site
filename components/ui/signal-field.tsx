@@ -35,16 +35,20 @@ type SignalFieldProps = {
   /** Idle node dots, rings, and labels. */
   idleNodeColor?: string;
   bgColor?: string;
+  /** If set, image drawn centered inside the hub core (e.g. `/logos/mark.png`). */
+  centerLogoSrc?: string;
 };
 
 /** Scales `orbitR` to pixel radius; lower = nodes closer to hub (rings still to ~0.48×minDim). */
 const NODE_ORBIT_RADIUS_FACTOR = 0.72;
 
-/** Hub core radius (doubled from original 7). */
-const HUB_CORE_RADIUS = 14;
-/** Inner ring — same +3 offset doubled → +6 vs core. */
-const HUB_RING_INNER = HUB_CORE_RADIUS + 6;
-const HUB_RING_OUTER = 44;
+/** Hub core radius (filled disk + logo). */
+const HUB_CORE_RADIUS = 26;
+/** Inner decorative ring — offset from core. */
+const HUB_RING_INNER = HUB_CORE_RADIUS + 8;
+const HUB_RING_OUTER = 62;
+/** Logo fits inside core with this inset (fraction of core radius). */
+const HUB_LOGO_INSET = 0.42;
 
 /** Per-frame decay of sweep highlight when the beam has passed (0–1). */
 const ACTIVATION_DECAY = 0.0011;
@@ -92,6 +96,7 @@ export function SignalField({
   baseColor = "#00B7D9",
   idleNodeColor = "#000000",
   bgColor = "transparent",
+  centerLogoSrc,
 }: SignalFieldProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -121,6 +126,13 @@ export function SignalField({
       activateProgress: number;
     }[] = [];
     let lastPulse = 0;
+    let hubLogo: HTMLImageElement | null = null;
+
+    if (centerLogoSrc) {
+      const img = new Image();
+      img.src = centerLogoSrc;
+      hubLogo = img;
+    }
 
     function buildNodes() {
       const minDim = Math.min(W, H);
@@ -262,6 +274,22 @@ export function SignalField({
       drawing.fillStyle = baseColor;
       drawing.fill();
 
+      if (
+        hubLogo &&
+        hubLogo.complete &&
+        hubLogo.naturalWidth > 0
+      ) {
+        const inset = HUB_CORE_RADIUS * HUB_LOGO_INSET;
+        const maxW = (HUB_CORE_RADIUS - inset) * 2;
+        const maxH = (HUB_CORE_RADIUS - inset) * 2;
+        const iw = hubLogo.naturalWidth;
+        const ih = hubLogo.naturalHeight;
+        const scale = Math.min(maxW / iw, maxH / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        drawing.drawImage(hubLogo, cx - dw / 2, cy - dh / 2, dw, dh);
+      }
+
       for (const [r, a, lw] of [
         [HUB_RING_INNER, 0.25, 2],
         [HUB_RING_OUTER, 0.08, 1],
@@ -384,7 +412,7 @@ export function SignalField({
       cancelAnimationFrame(animId);
       ro?.disconnect();
     };
-  }, [nodes, sweepSpeed, pulseInterval, baseColor, idleNodeColor, bgColor]);
+  }, [nodes, sweepSpeed, pulseInterval, baseColor, idleNodeColor, bgColor, centerLogoSrc]);
 
   return (
     <canvas

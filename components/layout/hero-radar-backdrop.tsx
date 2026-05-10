@@ -99,7 +99,10 @@ export function HeroRadarBackdrop() {
             ref={hubRef}
             className="relative h-[min(92vw,46rem)] w-[min(94vw,56rem)] max-h-[85vh] shrink-0"
           >
-            <SignalField idleNodeColor="#e8e9ea" />
+            <SignalField
+              idleNodeColor="#e8e9ea"
+              centerLogoSrc="/logos/chetty-holdings-black-short.png"
+            />
           </div>
         </div>
       </div>
