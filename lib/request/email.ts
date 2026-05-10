@@ -35,7 +35,7 @@ export async function sendIntroductionEmail(input: {
     return { ok: false, reason: "missing_email_credentials" };
   }
 
-  const subject = buildSubject(input.submission);
+  const subject = buildSubject();
   const text = buildTextBody(input.submission, input.requestId);
 
   try {
@@ -80,12 +80,8 @@ function resolveRecipientAddress(): string {
   return productionInbox || fallback;
 }
 
-function buildSubject(submission: ParsedRequestSubmission): string {
-  const firm =
-    submission.firmName.length > 90
-      ? `${submission.firmName.slice(0, 89)}...`
-      : submission.firmName;
-  return `[Chetty Holdings] Introduction request - ${firm} (${submission.primaryRegion})`;
+function buildSubject(): string {
+  return "[Chetty Holdings] Introduction request";
 }
 
 function buildTextBody(submission: ParsedRequestSubmission, requestId: string): string {
@@ -95,14 +91,8 @@ function buildTextBody(submission: ParsedRequestSubmission, requestId: string): 
     "",
     `Name: ${submission.name}`,
     `Email: ${submission.email}`,
-    `Firm / organization: ${submission.firmName}`,
-    `Firm type: ${submission.firmType}`,
-    `Primary region: ${submission.primaryRegion}`,
-    `Country / city: ${submission.location || "(not provided)"}`,
-    `Mandate / focus: ${submission.mandates.join(", ")}`,
     `Mandate notes: ${submission.mandateNotes || "(not provided)"}`,
     `Check-size band: ${submission.checkSizeBand}`,
     `Phone: ${submission.phoneNormalized || "(not provided)"}`,
-    `Message: ${submission.message || "(not provided)"}`,
   ].join("\n");
 }

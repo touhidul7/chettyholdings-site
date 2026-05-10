@@ -1,17 +1,85 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useLayoutEffect, useState } from "react";
 
 import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
+
+/** Matches fixed header height + safe offset for main content (see `py-4` in header). */
+export const SITE_HEADER_TOP_OFFSET_CLASS = "pt-14";
+
+/**
+ * Home hero only: clears the fixed nav plus extra vertical offset for the headline.
+ * Keep `min-h` on `#home-hero` bumped by the same `theme(spacing.*)` at each breakpoint
+ * so padding does not shrink the hero (border-box `min-height`).
+ */
+export const SITE_HEADER_HERO_TOP_CLASS = "pt-20 md:pt-24";
 
 const nav = [
   { href: "/platform", label: "Platform" },
   { href: "/people", label: "People" },
 ] as const;
 
+const HOME_HERO_ID = "home-hero";
+
 export function SiteHeader() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [scrolledBeyondHero, setScrolledBeyondHero] = useState(
+    () => pathname !== "/",
+  );
+
+  useLayoutEffect(() => {
+    if (!isHome) {
+      setScrolledBeyondHero(true);
+      return;
+    }
+
+    const hero = document.getElementById(HOME_HERO_ID);
+    if (!hero) {
+      setScrolledBeyondHero(false);
+      return;
+    }
+
+    const sync = () => {
+      const rect = hero.getBoundingClientRect();
+      setScrolledBeyondHero(rect.bottom <= 0);
+    };
+
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+    };
+  }, [isHome]);
+
+  const overlayOnHero = isHome && !scrolledBeyondHero;
+  /** Smooth crossfade only when theme may change via scroll on home—not on route changes elsewhere. */
+  const homeHeroTransition =
+    isHome &&
+    "transition-[background-color,border-color,color,box-shadow] duration-300 ease-out";
+
+  const headerSurface =
+    overlayOnHero
+      ? `border-b border-neutral-800/70 bg-neutral-950/72 text-neutral-50 shadow-[0_8px_32px_-12px_rgb(0_0_0/0.45)] backdrop-blur-md${homeHeroTransition ? ` ${homeHeroTransition}` : ""}`
+      : `border-b border-neutral-200 bg-white/80 text-neutral-900 shadow-none backdrop-blur${homeHeroTransition ? ` ${homeHeroTransition}` : ""}`;
+
   return (
-    <header className="border-b border-neutral-200 bg-white/80 backdrop-blur">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 ${headerSurface}`}
+    >
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="text-sm font-semibold tracking-tight">
+        <Link
+          href="/"
+          className={
+            overlayOnHero
+              ? "text-sm font-semibold tracking-tight text-neutral-50"
+              : "text-sm font-semibold tracking-tight text-neutral-900"
+          }
+        >
           Chetty Holdings
         </Link>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
@@ -19,33 +87,65 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm text-neutral-600 hover:text-neutral-900"
+              className={
+                overlayOnHero
+                  ? "text-sm text-neutral-300 hover:text-white"
+                  : "text-sm text-neutral-600 hover:text-neutral-900"
+              }
             >
               {item.label}
             </Link>
           ))}
-          <IntroductionRequestLink className="rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-800">
+          <IntroductionRequestLink
+            className={
+              overlayOnHero
+                ? "rounded-md bg-white px-3 py-2 text-sm font-medium text-neutral-900 hover:bg-neutral-100"
+                : "rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-800"
+            }
+          >
             Request an introduction
           </IntroductionRequestLink>
         </nav>
         <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none rounded-md border border-neutral-200 px-3 py-2 text-sm">
+          <summary
+            className={
+              overlayOnHero
+                ? "cursor-pointer list-none rounded-md border border-neutral-600 px-3 py-2 text-sm text-neutral-100"
+                : "cursor-pointer list-none rounded-md border border-neutral-200 px-3 py-2 text-sm text-neutral-800"
+            }
+          >
             Menu
           </summary>
-          <div className="absolute right-0 z-10 mt-2 w-56 rounded-md border border-neutral-200 bg-white p-3 shadow-lg">
+          <div
+            className={
+              overlayOnHero
+                ? "absolute right-0 z-10 mt-2 w-56 rounded-md border border-neutral-700 bg-neutral-950 p-3 shadow-lg"
+                : "absolute right-0 z-10 mt-2 w-56 rounded-md border border-neutral-200 bg-white p-3 shadow-lg"
+            }
+          >
             <ul className="flex flex-col gap-2">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="block rounded px-2 py-1 text-sm text-neutral-700 hover:bg-neutral-50"
+                    className={
+                      overlayOnHero
+                        ? "block rounded px-2 py-1 text-sm text-neutral-200 hover:bg-neutral-900"
+                        : "block rounded px-2 py-1 text-sm text-neutral-700 hover:bg-neutral-50"
+                    }
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <IntroductionRequestLink className="mt-3 block rounded-md bg-neutral-900 px-3 py-2 text-center text-sm font-medium text-white">
+            <IntroductionRequestLink
+              className={
+                overlayOnHero
+                  ? "mt-3 block rounded-md bg-white px-3 py-2 text-center text-sm font-medium text-neutral-900"
+                  : "mt-3 block rounded-md bg-neutral-900 px-3 py-2 text-center text-sm font-medium text-white"
+              }
+            >
               Request an introduction
             </IntroductionRequestLink>
           </div>

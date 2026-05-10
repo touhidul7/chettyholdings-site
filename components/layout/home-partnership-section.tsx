@@ -112,7 +112,7 @@ function ComparisonColumn({
             }}
           >
             <span
-              className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white shadow-sm ring-1 ring-black/5 ${iconClassName}`}
+              className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow-sm ring-1 ring-black/5 ${iconClassName}`}
               aria-hidden
             >
               <HiCheck className="h-5 w-5" strokeWidth={2} />
@@ -155,7 +155,7 @@ export function HomePartnershipSection() {
   return (
     <section
       ref={sectionRef}
-      className="border-t border-neutral-200 bg-stone-50"
+      className="border-t border-neutral-200 bg-neutral-100"
     >
       <div className="mx-auto max-w-5xl px-4 py-16 md:py-20">
         <motion.h2
@@ -189,7 +189,7 @@ export function HomePartnershipSection() {
             <ComparisonColumn
               heading="Our funds"
               items={FUNDS_ITEMS}
-              iconClassName="from-rose-600 to-amber-600"
+              iconClassName="bg-gradient-to-br from-[#B5EDF6] from-[5%] via-brand-blue via-[48%] to-[#0090aa] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.45)]"
               headingDelay={fundsHeadingDelay}
               itemBaseDelay={fundsItemBase}
               active={active}
@@ -201,7 +201,7 @@ export function HomePartnershipSection() {
             <ComparisonColumn
               heading="Our syndicate"
               items={SYNDICATE_ITEMS}
-              iconClassName="from-slate-600 to-indigo-700"
+              iconClassName="bg-gradient-to-tl from-[#9AE6F3] from-[8%] via-brand-blue via-[52%] to-[#008fa9] shadow-[inset_-2px_2px_5px_rgba(255,255,255,0.4)]"
               headingDelay={syndicateHeadingDelay}
               itemBaseDelay={syndicateItemBase}
               active={active}

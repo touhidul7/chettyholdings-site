@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 
 import { BottomCta } from "@/components/layout/bottom-cta";
 import { HomeHeroCarousel } from "@/components/layout/home-hero-carousel";
@@ -10,7 +10,10 @@ import { IntroductionRequestLink } from "@/components/layout/introduction-reques
 import { PortfolioSpotlightCarousel } from "@/components/layout/portfolio-spotlight-carousel";
 import { HeroRadarBackdrop } from "@/components/layout/hero-radar-backdrop";
 import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import {
+  SITE_HEADER_HERO_TOP_CLASS,
+  SiteHeader,
+} from "@/components/layout/site-header";
 
 export default async function HomePage({
   searchParams,
@@ -27,20 +30,28 @@ export default async function HomePage({
       </Suspense>
       <SiteHeader />
       <main className="flex-1">
-        <section className="relative min-h-[28rem] overflow-hidden border-b border-neutral-200 md:min-h-[32rem]">
+        <section
+          id="home-hero"
+          className={`relative min-h-[calc(28rem+theme(spacing.20))] overflow-hidden border-b border-neutral-800 md:min-h-[calc(32rem+theme(spacing.24))] ${SITE_HEADER_HERO_TOP_CLASS}`}
+          style={
+            {
+              "--hero-surface": "#121214",
+              backgroundColor: "var(--hero-surface)",
+            } as CSSProperties
+          }
+        >
           <HeroRadarBackdrop />
-          <div className="relative z-10 mx-auto max-w-5xl px-4 py-20 md:py-28">
-            <p className="text-xs font-medium uppercase tracking-widest text-neutral-500 [text-shadow:0_0_12px_var(--background),0_0_24px_var(--background),0_0_36px_color-mix(in_srgb,var(--background)_88%,transparent)]">
+          <div className="relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-28 md:pb-28 md:pt-40">
+            <p className="text-xs font-medium uppercase tracking-widest text-neutral-400 [text-shadow:0_0_14px_rgb(18_18_20),0_0_28px_rgb(18_18_20),0_0_40px_rgb(18_18_20/0.85)]">
               Chetty Holdings
             </p>
-            <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-neutral-900 [text-shadow:0_0_14px_var(--background),0_0_28px_var(--background),0_0_44px_color-mix(in_srgb,var(--background)_90%,transparent)] md:text-5xl">
+            <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-neutral-50 [text-shadow:0_0_16px_rgb(18_18_20),0_0_32px_rgb(18_18_20),0_0_48px_rgb(18_18_20/0.88)] md:text-5xl">
               The Force-Multiplier in Partnerships & Investments.
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-neutral-600 [text-shadow:0_0_12px_var(--background),0_0_26px_var(--background),0_0_40px_color-mix(in_srgb,var(--background)_88%,transparent)]">
-              A selective platform for LP/GP alignment, disciplined capital
-              allocation, and durable long-horizon outcomes.
+            <p className="mt-6 max-w-xl text-lg text-neutral-300 [text-shadow:0_0_14px_rgb(18_18_20),0_0_30px_rgb(18_18_20),0_0_44px_rgb(18_18_20/0.85)]">
+            We identify, activate, and accelerate ventures that reshape industries bringing the relationships, capital, and conviction that transforms potential into performance.
             </p>
-            <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800">
+            <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-white px-4 py-2.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100">
               Request an introduction
             </IntroductionRequestLink>
           </div>
