@@ -53,7 +53,7 @@ const SILOS: ReadonlyArray<Silo> = [
   },
   {
     number: "05",
-    name: "Arhos Suite",
+    name: "Archos Suite",
     category: "Advisory · Agency",
     description:
       "AI-enabled boutique consulting studio. Internal execution engine for every Chetty Group silo and an external revenue-generating advisory service for founders and scaling companies.",
