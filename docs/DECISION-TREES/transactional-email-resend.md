@@ -15,6 +15,11 @@ Implementation will live in a **server-only** path (e.g. **Server Action** or **
 - **Transactional API** + domain verification supports branded **from** addresses and reliable delivery compared to ad-hoc SMTP.
 - Alternatives (hosted form-only backends, SES, other ESPs) were considered; none materially simplifies the **two distinct emails** requirement while keeping control of templates and addresses.
 
+## Resend (subjects)
+
+- **Inquiry (IR):** `[Chetty Holdings Site] New Introduction request — {name}` — submitter **name** is included (truncated if very long) so each message is distinct in the inbox.
+- **Confirmation:** `[Chetty Holdings] We received your request`.
+
 ## Cloudflare Turnstile (gate before email)
 
 - **Widget:** [`@marsidev/react-turnstile`](https://github.com/marsidev/react-turnstile) on the introduction **Request** form (home page section). **`TURNSTILE_SITE_KEY`** is passed from the server into the client form as a prop (no `NEXT_PUBLIC_` prefix required).

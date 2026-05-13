@@ -47,7 +47,7 @@ Production target is **Cloudflare Pages** with the **supported Next.js on Worker
 Use [`DECISION-TREES/website-v1-spec.md`](DECISION-TREES/website-v1-spec.md) as the source of truth. High-priority build tasks:
 
 1. **`/request`** — full form (all fields, validation limits), honeypot `company_website`, Turnstile, rate limits (10/hr IP, 3/hr email), server action or route handler, **PRG** → `/request?sent=1`.  
-2. **Email** — Resend: plain-text **inquiry** to `IR_INBOX_EMAIL` / `STAGING_IR_EMAIL` with `Reply-To` submitter; plain-text **confirmation** to submitter with `Reply-To` the routed inbox.  
+2. **Email** — Resend: plain-text **inquiry** to `IR_INBOX_EMAIL` / `STAGING_IR_EMAIL` with subject including submitter **name** (distinct threads in IR); `Reply-To` submitter; plain-text **confirmation** to submitter with `Reply-To` the routed inbox.  
 3. **Copy** — replace placeholders on Platform, Partnership, People; finalize hero/disclosures/privacy with counsel.  
 4. **OG image** — static asset under `public/` or `opengraph-image` once design guidelines exist.  
 5. **CI** — GitHub Actions (or org standard): `npm run lint`, `npm run format:check`, `npm run build`.  

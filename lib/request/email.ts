@@ -42,7 +42,7 @@ export async function sendIntroductionEmail(input: {
     return { ok: false, reason: "missing_email_credentials" };
   }
 
-  const inquirySubject = buildInquirySubject();
+  const inquirySubject = buildInquirySubject(input.submission);
   const inquiryText = buildInquiryTextBody(input.submission, input.requestId);
   const confirmSubject = buildConfirmationSubject();
   const confirmText = buildConfirmationTextBody(
@@ -118,9 +118,7 @@ async function postResendEmail(input: {
 }
 
 /**
- * When to prefix subjects with [DEV] and route the inquiry to the staging inbox.
- * Uses **positive** signals only: `NODE_ENV !== "production"` is wrong here because
- * some runtimes (e.g. Workers) omit `NODE_ENV`, which would mis-tag real production mail.
+ * Route inquiry mail to staging inbox on preview/dev deploys (see `lib/config/site.ts` patterns).
  */
 function isDevOrPreviewEmailDeployment(): boolean {
   if (process.env.NODE_ENV === "development") {
@@ -138,10 +136,6 @@ function isDevOrPreviewEmailDeployment(): boolean {
   return false;
 }
 
-function subjectEnvironmentPrefix(): string {
-  return isDevOrPreviewEmailDeployment() ? "[DEV] " : "";
-}
-
 function resolveRecipientAddress(): string {
   const productionInbox = process.env.IR_INBOX_EMAIL?.trim() ?? "";
   const stagingInbox = process.env.STAGING_IR_EMAIL?.trim() ?? "";
@@ -153,8 +147,17 @@ function resolveRecipientAddress(): string {
   return productionInbox || fallback;
 }
 
-function buildInquirySubject(): string {
-  return `${subjectEnvironmentPrefix()}[Chetty Holdings] Introduction request`;
+const INQUIRY_SUBJECT_NAME_MAX = 72;
+
+function sanitizeNameForSubject(name: string): string {
+  const cleaned = name.replace(/[\r\n]+/g, " ").trim() || "Unknown";
+  if (cleaned.length <= INQUIRY_SUBJECT_NAME_MAX) return cleaned;
+  return `${cleaned.slice(0, INQUIRY_SUBJECT_NAME_MAX - 1)}…`;
+}
+
+function buildInquirySubject(submission: ParsedRequestSubmission): string {
+  const who = sanitizeNameForSubject(submission.name);
+  return `[Chetty Holdings Site] New Introduction request — ${who}`;
 }
 
 function buildInquiryTextBody(
@@ -162,7 +165,7 @@ function buildInquiryTextBody(
   requestId: string,
 ): string {
   return [
-    "Chetty Holdings - Introduction request",
+    "From Chetty Holdings Site - New Introduction request",
     `Request ID: ${requestId}`,
     "",
     `Name: ${submission.name}`,
@@ -174,7 +177,7 @@ function buildInquiryTextBody(
 }
 
 function buildConfirmationSubject(): string {
-  return `${subjectEnvironmentPrefix()}[Chetty Holdings] We received your request`;
+  return "[Chetty Holdings] We received your request";
 }
 
 function buildConfirmationTextBody(
