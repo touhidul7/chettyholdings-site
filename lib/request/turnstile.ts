@@ -1,3 +1,5 @@
+import { headers } from "next/headers";
+
 type TurnstileVerification = {
   ok: boolean;
   reason?: string;
@@ -7,6 +9,24 @@ type TurnstileResponse = {
   success: boolean;
   "error-codes"?: string[];
 };
+
+/** Hostnames where we skip Cloudflare (widget often cannot load for real keys). */
+const LOCALHOST_TURNSTILE_STUB_HOSTNAMES = new Set([
+  "localhost",
+  "127.0.0.1",
+  "::1",
+]);
+
+async function isRequestHostLocalForTurnstile(): Promise<boolean> {
+  const requestHeaders = await headers();
+  const forwarded = requestHeaders.get("x-forwarded-host");
+  const raw =
+    forwarded?.split(",")[0]?.trim() ||
+    requestHeaders.get("host") ||
+    "";
+  const hostname = raw.split(":")[0]?.trim().toLowerCase() ?? "";
+  return LOCALHOST_TURNSTILE_STUB_HOSTNAMES.has(hostname);
+}
 
 export async function verifyTurnstileToken(input: {
   token: string;
@@ -19,13 +39,16 @@ export async function verifyTurnstileToken(input: {
     return { ok: true, reason: "dev_bypass" };
   }
 
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) {
-    // Allow local/staging implementation work without secrets. Production must provide a secret.
-    return isProd ? { ok: false, reason: "missing_secret" } : { ok: true, reason: "stub_mode" };
+  if (await isRequestHostLocalForTurnstile()) {
+    return { ok: true, reason: "localhost_stub" };
   }
 
-  if (!input.token) {
+  const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
+  if (!secret) {
+    return { ok: false, reason: "missing_secret" };
+  }
+
+  if (!input.token.trim()) {
     return { ok: false, reason: "missing_token" };
   }
 

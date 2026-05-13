@@ -78,6 +78,7 @@ export default function PeoplePage() {
           functional owners aligned with how partners engage the platform.
         </p>
 
+        {/*
         <ul
           className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           aria-label="Team"
@@ -112,6 +113,39 @@ export default function PeoplePage() {
             </li>
           ))}
         </ul>
+        */}
+
+        <div className="mt-12 max-w-3xl space-y-6 text-base leading-relaxed text-neutral-700">
+          <p>
+            The partners at Chetty Holdings bring a deliberate convergence of
+            capabilities across <strong>sports enterprise development</strong>,{" "}
+            <strong>capital markets structuring</strong>, and{" "}
+            <strong>institutional media and technology infrastructure</strong>.
+            Collectively, the bench spans professional league governance,
+            complex legal and regulatory positioning, broadcast systems
+            architecture, and enterprise-grade AI and automation — disciplines
+            that, in isolation, address single vectors of value creation, but
+            at Chetty Holdings are coordinated as an integrated operating
+            thesis. This breadth enables the firm to engage mandates at
+            every layer of the capital and operating stack, from early-stage
+            IP formation through to scaled enterprise deployment.
+          </p>
+          <p>
+            Underpinning each partnership is a shared orientation toward{" "}
+            <strong>long-duration, high-conviction platform building</strong>{" "}
+            — not transactional deal flow. The team&apos;s collective
+            experience across CPG, sports IP, investor relations, and
+            next-generation broadcast and AI infrastructure reflects a firm
+            that is structured to{" "}
+            <strong>
+              own categories rather than participate in them
+            </strong>
+            . Relationships with institutional capital, media counterparties,
+            and enterprise operators are treated as strategic assets, managed
+            with the same rigor applied to the firm&apos;s portfolio
+            positions.
+          </p>
+        </div>
       </div>
 
       <section

@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
+import { useActionState, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { useFormStatus } from "react-dom";
-import Script from "next/script";
 
 import { submitRequestAction } from "@/app/request/actions";
 import type { RequestFormState } from "@/app/request/actions";
@@ -21,6 +21,19 @@ export function RequestForm({ turnstileSiteKey }: { turnstileSiteKey?: string })
     submitRequestAction,
     initialState,
   );
+
+  const [turnstileKey, setTurnstileKey] = useState(0);
+  const skipTurnstileResetRef = useRef(true);
+
+  useEffect(() => {
+    if (skipTurnstileResetRef.current) {
+      skipTurnstileResetRef.current = false;
+      return;
+    }
+    if (state.formError) {
+      setTurnstileKey((k) => k + 1);
+    }
+  }, [state]);
 
   return (
     <form action={formAction} className="mt-10 space-y-8" noValidate>
@@ -112,20 +125,20 @@ export function RequestForm({ turnstileSiteKey }: { turnstileSiteKey?: string })
 
       {turnstileSiteKey ? (
         <div className="space-y-3">
-          <Script
-            id="turnstile-api"
-            src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-            strategy="afterInteractive"
-          />
-          <div
-            className="cf-turnstile"
-            data-sitekey={turnstileSiteKey}
-            data-theme="light"
+          <p className="text-xs text-neutral-500">
+            Complete the check below before submitting.
+          </p>
+          <Turnstile
+            key={turnstileKey}
+            siteKey={turnstileSiteKey}
+            options={{ theme: "light" }}
           />
         </div>
       ) : (
         <p className="text-xs text-neutral-500">
-          Turnstile is in local stub mode (no site key configured).
+          Turnstile is not configured (<code className="text-[0.7rem]">TURNSTILE_SITE_KEY</code>
+          ). Submissions are rejected unless{" "}
+          <code className="text-[0.7rem]">TURNSTILE_BYPASS_DEV=1</code> is set in non-production.
         </p>
       )}
 

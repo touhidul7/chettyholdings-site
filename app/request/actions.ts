@@ -15,6 +15,8 @@ import { verifyTurnstileToken } from "@/lib/request/turnstile";
 
 const RATE_LIMIT_MESSAGE =
   "We couldn't complete your submission right now. Please email info@chettygroup.com.";
+const TURNSTILE_VERIFICATION_MESSAGE =
+  "Please complete the security verification above and try again.";
 const RELAY_FAILURE_MESSAGE =
   "We couldn't send your inquiry - please email info@chettygroup.com.";
 
@@ -68,7 +70,7 @@ export async function submitRequestAction(
     return {
       values: result.values,
       fieldErrors: {},
-      formError: RATE_LIMIT_MESSAGE,
+      formError: TURNSTILE_VERIFICATION_MESSAGE,
     };
   }
 
