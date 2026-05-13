@@ -117,19 +117,29 @@ async function postResendEmail(input: {
   return response.ok;
 }
 
-/** Local dev, preview deploys, and non-main CF Pages branches — aligns with inbox routing. */
-function isNonProductionEmailEnvironment(): boolean {
-  return (
-    process.env.NODE_ENV !== "production" ||
-    process.env.VERCEL_ENV === "preview" ||
-    (process.env.CF_PAGES === "1" &&
-      !!process.env.CF_PAGES_BRANCH &&
-      !["main", "production"].includes(process.env.CF_PAGES_BRANCH.toLowerCase()))
-  );
+/**
+ * When to prefix subjects with [DEV] and route the inquiry to the staging inbox.
+ * Uses **positive** signals only: `NODE_ENV !== "production"` is wrong here because
+ * some runtimes (e.g. Workers) omit `NODE_ENV`, which would mis-tag real production mail.
+ */
+function isDevOrPreviewEmailDeployment(): boolean {
+  if (process.env.NODE_ENV === "development") {
+    return true;
+  }
+  if (process.env.VERCEL_ENV === "preview") {
+    return true;
+  }
+  if (process.env.CF_PAGES === "1" && process.env.CF_PAGES_BRANCH) {
+    const branch = process.env.CF_PAGES_BRANCH.toLowerCase();
+    if (branch !== "production" && branch !== "main") {
+      return true;
+    }
+  }
+  return false;
 }
 
 function subjectEnvironmentPrefix(): string {
-  return isNonProductionEmailEnvironment() ? "[DEV] " : "";
+  return isDevOrPreviewEmailDeployment() ? "[DEV] " : "";
 }
 
 function resolveRecipientAddress(): string {
@@ -137,7 +147,7 @@ function resolveRecipientAddress(): string {
   const stagingInbox = process.env.STAGING_IR_EMAIL?.trim() ?? "";
   const fallback = "info@chettygroup.com";
 
-  if (isNonProductionEmailEnvironment()) {
+  if (isDevOrPreviewEmailDeployment()) {
     return stagingInbox || productionInbox || fallback;
   }
   return productionInbox || fallback;
