@@ -69,6 +69,15 @@ const SILOS: ReadonlyArray<Silo> = [
     placeholderGradient: "from-zinc-700 via-zinc-800 to-zinc-950",
     imageSrc: "/platform-imgs/realestate.jpg",
   },
+  {
+    number: "07",
+    name: "The Native AI Group",
+    category: "AI-Native Holding · Service Platforms",
+    description:
+      "AI-native holding company that acquires and builds specialized service businesses, then scales them with shared AI, automation, and operating capabilities. Permanent ownership, exceptional operators, and compounding intelligence across the portfolio.",
+    placeholderGradient: "from-slate-700 via-slate-800 to-neutral-950",
+    imageSrc: "/platform-imgs/tnag.jpg",
+  },
 ];
 
 export function PlatformSiloAccordion() {
