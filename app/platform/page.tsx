@@ -44,9 +44,10 @@ export default function PlatformPage() {
             Notable Operating Silos
           </h2>
           <p className="mt-4 max-w-2xl text-neutral-700">
-            Seven reinforcing businesses across biotech, sports, consumer,
-            manufacturing, advisory, AI, and real assets — each holding its own
-            market position while compounding leverage across the platform.
+            Eight reinforcing businesses across biotech, sports, consumer,
+            manufacturing, advisory, AI, defence, and real assets — each holding
+            its own market position while compounding leverage across the
+            platform.
           </p>
           <div className="mt-10">
             <PlatformSiloAccordion />

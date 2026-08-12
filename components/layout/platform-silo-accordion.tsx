@@ -78,6 +78,15 @@ const SILOS: ReadonlyArray<Silo> = [
     placeholderGradient: "from-slate-700 via-slate-800 to-neutral-950",
     imageSrc: "/platform-imgs/tnag.jpg",
   },
+  {
+    number: "08",
+    name: "FeralX",
+    category: "Defence · Autonomy & ISR",
+    description:
+      "Canadian defence manufacturer connecting operators, sensors, and precision effects into one mission ecosystem. Proven weapons production today, expanding into uncrewed ground systems, airborne ISR, and autonomous platforms built in Ontario.",
+    placeholderGradient: "from-sky-950 via-slate-800 to-neutral-950",
+    imageSrc: "/platform-imgs/feralx.jpg",
+  },
 ];
 
 export function PlatformSiloAccordion() {
