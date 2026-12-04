@@ -1,12 +1,15 @@
 import { Suspense, type CSSProperties } from "react";
 
-import { HomeHeroCarousel } from "@/components/layout/home-hero-carousel";
+import brief from "@/lib/content/website.json";
+import {
+  InvestmentApproachSection,
+  SectorGrid,
+} from "@/components/layout/investment-sections";
 import { HomeIntroductionRequestSection } from "@/components/layout/home-introduction-request-section";
 import { HomePartnershipSection } from "@/components/layout/home-partnership-section";
 import { HomePeopleSection } from "@/components/layout/home-people-section";
 import { IntroductionScrollEffects } from "@/components/layout/introduction-scroll-effects";
 import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
-import { PortfolioSpotlightCarousel } from "@/components/layout/portfolio-spotlight-carousel";
 import { HeroRadarBackdrop } from "@/components/layout/hero-radar-backdrop";
 import { SiteFooter } from "@/components/layout/site-footer";
 import {
@@ -17,9 +20,9 @@ import {
 export default async function HomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ sent?: string }>;
+  searchParams: Promise<{ sent?: string; reference?: string }>;
 }) {
-  const { sent } = await searchParams;
+  const { sent, reference } = await searchParams;
   const success = sent === "1";
 
   return (
@@ -45,20 +48,26 @@ export default async function HomePage({
               Chetty Holdings
             </p>
             <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-neutral-50 [text-shadow:0_0_16px_rgb(18_18_20),0_0_32px_rgb(18_18_20),0_0_48px_rgb(18_18_20/0.88)] md:text-5xl">
-              The Force-Multiplier in Partnerships & Investments.
+              {brief.headline}
             </h1>
             <p className="mt-6 max-w-xl text-lg text-neutral-300 [text-shadow:0_0_14px_rgb(18_18_20),0_0_30px_rgb(18_18_20),0_0_44px_rgb(18_18_20/0.85)]">
-            We identify, activate, and accelerate ventures that reshape industries bringing the relationships, capital, and conviction that transforms potential into performance.
+              {brief.intro}
             </p>
             <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-white px-4 py-2.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100">
-              Request an introduction
+              Request a Private Briefing
             </IntroductionRequestLink>
+            <a
+              href="/platform"
+              className="ml-0 mt-5 block text-sm text-neutral-100 underline underline-offset-4"
+            >
+              Explore Our Investment Approach
+            </a>
           </div>
         </section>
 
-        <HomeHeroCarousel />
+        <InvestmentApproachSection />
 
-        <PortfolioSpotlightCarousel />
+        <SectorGrid />
 
         <HomePartnershipSection />
 
@@ -72,12 +81,12 @@ export default async function HomePage({
                 Share what you&apos;re working toward
               </p>
               <p className="mt-4 text-base leading-relaxed text-neutral-600 md:text-lg">
-                Tell us about your mandate, timeline, and how you like to partner.
-                We read every submission and reply when there&apos;s a genuine fit—no
-                noise, no boilerplate.
+                Tell us about your mandate, timeline, and how you like to
+                partner. We read every submission and reply when there&apos;s a
+                genuine fit—no noise, no boilerplate.
               </p>
               <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800">
-                Speak with us
+                Request a Private Briefing
               </IntroductionRequestLink>
             </div>
           </div>
@@ -87,6 +96,7 @@ export default async function HomePage({
 
         <HomeIntroductionRequestSection
           success={success}
+          reference={reference}
           turnstileSiteKey={process.env.TURNSTILE_SITE_KEY}
         />
       </main>

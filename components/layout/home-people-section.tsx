@@ -8,20 +8,19 @@ export function HomePeopleSection() {
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-14">
           <div className="min-w-0 md:basis-[30%] md:max-w-[22rem] lg:basis-[28%]">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-500">
-              People
+              Leadership
             </h2>
             <p className="mt-4 text-2xl font-semibold tracking-tight text-neutral-900 md:text-3xl">
-              Operators and investors, one bench
+              Chris Chetty
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
-              Our group blends deployment experience with company-building judgment—so
-              diligence stays grounded and portfolio support stays practical.
+              Founder
             </p>
             <Link
               href="/people"
               className="mt-8 inline-flex rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
             >
-              Meet the team
+              Leadership
             </Link>
           </div>
 

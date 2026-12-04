@@ -1,5 +1,3 @@
-import { headers } from "next/headers";
-
 type TurnstileVerification = {
   ok: boolean;
   reason?: string;
@@ -10,24 +8,6 @@ type TurnstileResponse = {
   "error-codes"?: string[];
 };
 
-/** Hostnames where we skip Cloudflare (widget often cannot load for real keys). */
-const LOCALHOST_TURNSTILE_STUB_HOSTNAMES = new Set([
-  "localhost",
-  "127.0.0.1",
-  "::1",
-]);
-
-async function isRequestHostLocalForTurnstile(): Promise<boolean> {
-  const requestHeaders = await headers();
-  const forwarded = requestHeaders.get("x-forwarded-host");
-  const raw =
-    forwarded?.split(",")[0]?.trim() ||
-    requestHeaders.get("host") ||
-    "";
-  const hostname = raw.split(":")[0]?.trim().toLowerCase() ?? "";
-  return LOCALHOST_TURNSTILE_STUB_HOSTNAMES.has(hostname);
-}
-
 export async function verifyTurnstileToken(input: {
   token: string;
   ip?: string;
@@ -37,10 +17,6 @@ export async function verifyTurnstileToken(input: {
 
   if (bypassDev) {
     return { ok: true, reason: "dev_bypass" };
-  }
-
-  if (await isRequestHostLocalForTurnstile()) {
-    return { ok: true, reason: "localhost_stub" };
   }
 
   const secret = process.env.TURNSTILE_SECRET_KEY?.trim();
@@ -75,7 +51,10 @@ export async function verifyTurnstileToken(input: {
 
     const payload = (await response.json()) as TurnstileResponse;
     if (!payload.success) {
-      return { ok: false, reason: payload["error-codes"]?.join(",") ?? "verification_failed" };
+      return {
+        ok: false,
+        reason: payload["error-codes"]?.join(",") ?? "verification_failed",
+      };
     }
     return { ok: true };
   } catch {

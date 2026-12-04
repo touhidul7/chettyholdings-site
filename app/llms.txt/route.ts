@@ -1,22 +1,13 @@
 import { getSiteUrl } from "@/lib/config/site";
-
-/**
- * High-level only — no per-category duplication per spec.
- * @see docs/DECISION-TREES/website-v1-spec.md — Discovery files
- */
 export async function GET() {
   const base = getSiteUrl().origin;
-  const text = `# Chetty Holdings
-
-Selective platform capital — GP/LP-centric holdings platform. Public site is qualitative only; no offering or securities solicitation here.
-
-For introduction requests, see the form section at the bottom of the home page (${base}/#introduction-request).
-`;
-
-  return new Response(text, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+  return new Response(
+    `# Chetty Holdings\n\nChetty Holdings is a private investment and operating platform focused on acquiring, building and backing businesses.\n\nInvestment Approach: ${base}/platform\nSectors: ${base}/#sectors\nLeadership: ${base}/people\nCapital Partnerships: ${base}/#capital-partnerships\nRequest a Private Briefing: ${base}/#private-briefing\n`,
+    {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=3600",
+      },
     },
-  });
+  );
 }

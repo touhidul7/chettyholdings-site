@@ -1,0 +1,53 @@
+CHETTY HOLDINGS - LIMITED REFRESH STATUS
+Updated December 5, 2026
+
+CORRECTED SCOPE
+The earlier redesign was withdrawn at the user's request. The existing image
+logo, dark radar hero, typography, palette, page widths, footer, rounded buttons,
+leadership photo, and original page shells are restored. No new monogram, serif
+style, brass palette, architectural hero, or replacement social artwork remains.
+The original /platform and /people pages are preserved, not redirected.
+
+CLIENT-REQUESTED CHANGES RETAINED
+- Exact supplied headline and introduction, Investment Approach and Capital
+  Partnerships copy, and all seven full sector descriptions.
+- Static seven-sector grid in place of the company carousels and company listings.
+- Navigation: Investment Approach (/platform), Sectors (/#sectors), Leadership
+  (/people), Capital Partnerships (/#capital-partnerships).
+- Request a Private Briefing primary action and Explore Our Investment Approach.
+- Leadership names Chris Chetty as Founder. No unverified bios or roles added.
+- Requested form fields with optional message; old phone/check-size fields removed.
+  Partner type, role and horizon use free text because no options were supplied.
+  Other specified fields are required as an implementation interpretation.
+- Form validation, designated-inbox email body and on-screen receipt. The form
+  does not claim success without email-provider acceptance. Existing public email
+  and the confirmed briefing recipient are info@chettygroup.com. Actual delivery
+  still requires verification.
+- Legal drafting notes removed and collected-fields description updated, retaining
+  existing legal wording and layout. Counsel approval is still outstanding.
+- Company identifiers and company imagery removed from publicly served content.
+  Retired assets remain recoverable in docs/archive/pre-refresh-assets, not public.
+- Metadata/discovery text aligned with the supplied positioning. Existing favicon
+  and original logo assets preserved.
+
+LOCAL VALIDATION
+- Five mocked form/delivery/security tests pass.
+- Next.js production build, type checking and lint pass.
+- Browser checks pass at 320, 390, 768, 1024 and 1440px. Original light/dark logo
+  files and dark hero were verified; supplied copy and seven sectors match;
+  /platform and /people return their own pages; form validation and bot-failure
+  behavior pass. Desktop/mobile screenshots include the loaded original photo.
+- No real emails sent. No production deployment or remote site changes performed.
+
+REMAINING BEFORE LAUNCH
+- Client/counsel review of Capital Partnerships, Privacy and Disclosures.
+- Verified leadership responsibilities and experience if fuller profiles are wanted.
+- Recipient confirmed as info@chettygroup.com and set in local env files. Apply
+  IR_INBOX_EMAIL to hosting at release; verify sender, Turnstile and actual delivery.
+- Resolve existing Cloudflare build compatibility: the installed adapter rejected
+  Next.js 15.5.18 as unsupported. No bypass or dependency upgrade was performed.
+- Production domain-variant, redirect and form checks; then search reindexing.
+- Private diligence materials require client-supplied verified ownership and terms.
+
+LOCAL REVIEW
+Run npm run dev, then visit http://localhost:3000/.

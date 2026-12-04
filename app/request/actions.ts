@@ -113,11 +113,11 @@ export async function submitRequestAction(
 
   logOutcome({
     requestId,
-    outcome: relay.stubbed ? "success_stubbed" : "success",
+    outcome: "success",
     ip,
   });
 
-  redirect("/?sent=1");
+  redirect(`/?sent=1&reference=${requestId}#private-briefing`);
 }
 
 async function getRequestIp(): Promise<string | undefined> {
@@ -136,11 +136,13 @@ function logOutcome(input: {
   detail?: string;
 }) {
   const payload = {
-    event: "introduction_request",
+    event: "private_briefing_request",
     requestId: input.requestId,
     outcome: input.outcome,
     detail: input.detail,
-    ipHash: input.ip ? createHash("sha256").update(input.ip).digest("hex").slice(0, 16) : null,
+    ipHash: input.ip
+      ? createHash("sha256").update(input.ip).digest("hex").slice(0, 16)
+      : null,
   };
   console.info(JSON.stringify(payload));
 }

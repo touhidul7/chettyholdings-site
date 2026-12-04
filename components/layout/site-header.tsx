@@ -21,8 +21,10 @@ export const SITE_HEADER_TOP_OFFSET_CLASS = "pt-20 md:pt-24";
 export const SITE_HEADER_HERO_TOP_CLASS = "pt-32 md:pt-36";
 
 const nav = [
-  { href: "/platform", label: "Platform" },
-  { href: "/people", label: "People" },
+  { href: "/platform", label: "Investment Approach" },
+  { href: "/#sectors", label: "Sectors" },
+  { href: "/people", label: "Leadership" },
+  { href: "/#capital-partnerships", label: "Capital Partnerships" },
 ] as const;
 
 const HOME_HERO_ID = "home-hero";
@@ -66,15 +68,12 @@ export function SiteHeader() {
     isHome &&
     "transition-[background-color,border-color,color,box-shadow] duration-300 ease-out";
 
-  const headerSurface =
-    overlayOnHero
-      ? `border-b border-neutral-800/70 bg-neutral-950/72 text-neutral-50 shadow-[0_8px_32px_-12px_rgb(0_0_0/0.45)] backdrop-blur-md${homeHeroTransition ? ` ${homeHeroTransition}` : ""}`
-      : `border-b border-neutral-200 bg-white/80 text-neutral-900 shadow-none backdrop-blur${homeHeroTransition ? ` ${homeHeroTransition}` : ""}`;
+  const headerSurface = overlayOnHero
+    ? `border-b border-neutral-800/70 bg-neutral-950/72 text-neutral-50 shadow-[0_8px_32px_-12px_rgb(0_0_0/0.45)] backdrop-blur-md${homeHeroTransition ? ` ${homeHeroTransition}` : ""}`
+    : `border-b border-neutral-200 bg-white/80 text-neutral-900 shadow-none backdrop-blur${homeHeroTransition ? ` ${homeHeroTransition}` : ""}`;
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 ${headerSurface}`}
-    >
+    <header className={`fixed inset-x-0 top-0 z-50 ${headerSurface}`}>
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
         <Link
           href="/"
@@ -98,7 +97,7 @@ export function SiteHeader() {
             priority
           />
         </Link>
-        <nav className="hidden items-center gap-6 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 lg:flex" aria-label="Primary">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -119,10 +118,10 @@ export function SiteHeader() {
                 : "rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white hover:bg-neutral-800"
             }
           >
-            Request an introduction
+            Request a Private Briefing
           </IntroductionRequestLink>
         </nav>
-        <details className="relative md:hidden">
+        <details className="relative lg:hidden">
           <summary
             className={
               overlayOnHero
@@ -162,7 +161,7 @@ export function SiteHeader() {
                   : "mt-3 block rounded-md bg-neutral-900 px-3 py-2 text-center text-sm font-medium text-white"
               }
             >
-              Request an introduction
+              Request a Private Briefing
             </IntroductionRequestLink>
           </div>
         </details>

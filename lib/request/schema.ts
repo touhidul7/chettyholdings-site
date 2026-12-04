@@ -1,35 +1,21 @@
-export const CHECK_SIZE_BAND_OPTIONS = [
-  "Under 1M",
-  "1M-5M",
-  "5M-15M",
-  "15M+",
-  "Prefer not to say",
-] as const;
-
-export type CheckSizeBand = (typeof CHECK_SIZE_BAND_OPTIONS)[number];
-
+import brief from "@/lib/content/website.json";
+export const SECTOR_OPTIONS = brief.sectors.map(({ title }) => title);
 export type RequestFormValues = {
   name: string;
+  organization: string;
   email: string;
-  mandateNotes: string;
-  checkSizeBand: string;
-  phone: string;
+  partnerType: string;
+  preferredRole: string;
+  timeHorizon: string;
+  sectors: string[];
+  message: string;
   companyWebsite: string;
   turnstileToken: string;
 };
-
-export type ParsedRequestSubmission = {
-  name: string;
-  email: string;
-  mandateNotes: string;
-  checkSizeBand: CheckSizeBand;
-  phoneNormalized: string;
-  companyWebsite: string;
-  turnstileToken: string;
-};
-
-export type RequestFieldErrors = Partial<Record<keyof RequestFormValues, string>>;
-
+export type ParsedRequestSubmission = RequestFormValues;
+export type RequestFieldErrors = Partial<
+  Record<keyof RequestFormValues, string>
+>;
 export type RequestValidationResult =
   | { ok: true; values: RequestFormValues; data: ParsedRequestSubmission }
   | {
@@ -38,88 +24,71 @@ export type RequestValidationResult =
       fieldErrors: RequestFieldErrors;
       formError?: string;
     };
-
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-const CHECK_SIZE_BAND_SET = new Set<string>(CHECK_SIZE_BAND_OPTIONS);
-
-const EMPTY_VALUES: RequestFormValues = {
-  name: "",
-  email: "",
-  mandateNotes: "",
-  checkSizeBand: "",
-  phone: "",
-  companyWebsite: "",
-  turnstileToken: "",
-};
-
 export function getInitialRequestFormValues(): RequestFormValues {
-  return { ...EMPTY_VALUES };
-}
-
-export function parseAndValidateRequest(formData: FormData): RequestValidationResult {
-  const rawValues: RequestFormValues = {
-    name: getTrimmedString(formData, "name"),
-    email: getTrimmedString(formData, "email").toLowerCase(),
-    mandateNotes: getTrimmedString(formData, "mandateNotes"),
-    checkSizeBand: getTrimmedString(formData, "checkSizeBand"),
-    phone: getTrimmedString(formData, "phone"),
-    companyWebsite: getTrimmedString(formData, "company_website"),
-    turnstileToken: getTrimmedString(formData, "cf-turnstile-response"),
+  return {
+    name: "",
+    organization: "",
+    email: "",
+    partnerType: "",
+    preferredRole: "",
+    timeHorizon: "",
+    sectors: [],
+    message: "",
+    companyWebsite: "",
+    turnstileToken: "",
   };
-
+}
+export function parseAndValidateRequest(
+  formData: FormData,
+): RequestValidationResult {
+  const get = (key: string) => {
+    const value = formData.get(key);
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const sectors = formData.getAll("sectors");
+  const values: RequestFormValues = {
+    name: get("name"),
+    organization: get("organization"),
+    email: get("email").toLowerCase(),
+    partnerType: get("partnerType"),
+    preferredRole: get("preferredRole"),
+    timeHorizon: get("timeHorizon"),
+    sectors: [
+      ...new Set(sectors.filter((v): v is string => typeof v === "string")),
+    ],
+    message: get("message"),
+    companyWebsite: get("company_website"),
+    turnstileToken: get("cf-turnstile-response"),
+  };
   const fieldErrors: RequestFieldErrors = {};
-
-  if (rawValues.name.length < 1 || rawValues.name.length > 100) {
-    fieldErrors.name = "Enter your name (1-100 characters).";
+  const textFields = {
+    name: 100,
+    organization: 200,
+    partnerType: 150,
+    preferredRole: 150,
+    timeHorizon: 150,
+  } as const;
+  for (const [key, max] of Object.entries(textFields) as [
+    keyof typeof textFields,
+    number,
+  ][]) {
+    if (!values[key] || values[key].length > max)
+      fieldErrors[key] = `Enter a value between 1 and ${max} characters.`;
   }
   if (
-    rawValues.email.length < 1 ||
-    rawValues.email.length > 254 ||
-    !EMAIL_REGEX.test(rawValues.email)
-  ) {
+    values.email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)
+  )
     fieldErrors.email = "Enter a valid email address.";
-  }
-
-  if (rawValues.mandateNotes.length > 300) {
-    fieldErrors.mandateNotes = "Mandate notes must be 300 characters or fewer.";
-  }
-  if (!CHECK_SIZE_BAND_SET.has(rawValues.checkSizeBand)) {
-    fieldErrors.checkSizeBand = "Select a check-size band.";
-  }
-  if (rawValues.phone.length > 40) {
-    fieldErrors.phone = "Phone must be 40 characters or fewer.";
-  }
-
-  if (Object.keys(fieldErrors).length > 0) {
-    return { ok: false, values: rawValues, fieldErrors };
-  }
-
-  return {
-    ok: true,
-    values: rawValues,
-    data: {
-      name: rawValues.name,
-      email: rawValues.email,
-      mandateNotes: rawValues.mandateNotes,
-      checkSizeBand: rawValues.checkSizeBand as CheckSizeBand,
-      phoneNormalized: normalizePhone(rawValues.phone),
-      companyWebsite: rawValues.companyWebsite,
-      turnstileToken: rawValues.turnstileToken,
-    },
-  };
-}
-
-export function normalizePhone(rawPhone: string): string {
-  const compact = rawPhone.replace(/[()\-\s]/g, "");
-  if (!compact) return "";
-  if (compact.startsWith("+")) {
-    return `+${compact.slice(1).replace(/\+/g, "")}`;
-  }
-  return compact.replace(/\+/g, "");
-}
-
-function getTrimmedString(formData: FormData, key: string): string {
-  const value = formData.get(key);
-  return typeof value === "string" ? value.trim() : "";
+  if (
+    !sectors.length ||
+    sectors.length > SECTOR_OPTIONS.length ||
+    sectors.some((v) => typeof v !== "string" || !SECTOR_OPTIONS.includes(v))
+  )
+    fieldErrors.sectors = "Choose at least one of the listed sectors.";
+  if (values.message.length > 3000)
+    fieldErrors.message = "Keep your message to 3,000 characters or fewer.";
+  return Object.keys(fieldErrors).length
+    ? { ok: false, values, fieldErrors }
+    : { ok: true, values, data: values };
 }

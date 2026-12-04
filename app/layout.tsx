@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     apple: "/logos/chetty-holdings-short.png",
   },
   description:
-    "Selective platform capital for Chetty Holdings — GP/LP-centric holdings platform.",
+    "Chetty Holdings is a private investment and operating platform focused on acquiring, building and backing businesses.",
   openGraph: {
     type: "website",
     siteName: "Chetty Holdings",

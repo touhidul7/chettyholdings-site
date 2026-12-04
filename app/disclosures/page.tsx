@@ -16,7 +16,7 @@ export default function DisclosuresPage() {
           Disclosures
         </h1>
         <p className="mt-3 text-sm text-neutral-600">
-          Last updated: May 10, 2026
+          Last updated: December 5, 2026
         </p>
         <div className="mt-8 max-w-none space-y-10 text-sm leading-relaxed text-neutral-700">
           <section className="space-y-4">
@@ -26,10 +26,11 @@ export default function DisclosuresPage() {
                 Chetty Holdings
               </strong>{" "}
               (“Chetty Holdings,” “we,” or “us”) and this website. Chetty
-              Holdings is a holding company. References on this site to portfolio
-              businesses, brands, or investments are for general informational
-              purposes and may describe subsidiaries, affiliates, or other
-              interests; legal relationships vary by entity and transaction.
+              Holdings is a holding company. References on this site to
+              portfolio businesses, brands, or investments are for general
+              informational purposes and may describe subsidiaries, affiliates,
+              or other interests; legal relationships vary by entity and
+              transaction.
             </p>
           </section>
 
@@ -53,10 +54,10 @@ export default function DisclosuresPage() {
               Not professional advice
             </h2>
             <p>
-              Content here is for general information only. It is not investment,
-              legal, tax, accounting, or other professional advice. You should
-              consult qualified advisers before making decisions based on this
-              site.
+              Content here is for general information only. It is not
+              investment, legal, tax, accounting, or other professional advice.
+              You should consult qualified advisers before making decisions
+              based on this site.
             </p>
           </section>
 
@@ -94,9 +95,9 @@ export default function DisclosuresPage() {
               To the fullest extent permitted by applicable law, Chetty Holdings
               and its affiliates, directors, officers, employees, and agents
               shall not be liable for any indirect, incidental, special,
-              consequential, or punitive damages, or any loss of profits,
-              data, or goodwill, arising from your use of this site or reliance
-              on its content.
+              consequential, or punitive damages, or any loss of profits, data,
+              or goodwill, arising from your use of this site or reliance on its
+              content.
             </p>
           </section>
 
@@ -105,10 +106,10 @@ export default function DisclosuresPage() {
               Third-party sites and portfolio companies
             </h2>
             <p>
-              Links to third-party or portfolio-company websites are provided for
-              convenience. We do not control those sites and are not responsible
-              for their content, privacy practices, or availability. A link does
-              not imply endorsement.
+              Links to third-party or portfolio-company websites are provided
+              for convenience. We do not control those sites and are not
+              responsible for their content, privacy practices, or availability.
+              A link does not imply endorsement.
             </p>
           </section>
 
@@ -132,8 +133,7 @@ export default function DisclosuresPage() {
               Use of this site may be subject to laws of specific jurisdictions.
               If a dispute arises, venue and governing law will be as determined
               by binding agreements between the parties or as required by
-              applicable law. Counsel should confirm entity name, registered
-              office, and dispute clauses for your operating footprint.
+              applicable law.
             </p>
           </section>
 

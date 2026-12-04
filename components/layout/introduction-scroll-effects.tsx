@@ -7,7 +7,7 @@ import { INTRODUCTION_REQUEST_SECTION_ID } from "@/lib/navigation/introduction-r
 
 function scrollToIntroductionSection() {
   document.getElementById(INTRODUCTION_REQUEST_SECTION_ID)?.scrollIntoView({
-    behavior: "smooth",
+    behavior: "auto",
     block: "start",
   });
 }
@@ -28,7 +28,9 @@ export function IntroductionScrollEffects() {
     const focus = searchParams.get("focus") === "introduction";
     const hashMatches =
       typeof window !== "undefined" &&
-      window.location.hash === `#${INTRODUCTION_REQUEST_SECTION_ID}`;
+      ["#introduction-request", `#${INTRODUCTION_REQUEST_SECTION_ID}`].includes(
+        window.location.hash,
+      );
 
     if (!sent && !focus && !hashMatches) return;
 
