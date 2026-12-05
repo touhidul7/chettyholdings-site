@@ -41,9 +41,6 @@ export function HomeIntroductionRequestSection({
                 Your private briefing request has been submitted to Chetty
                 Holdings.
               </p>
-              <p className="mt-2 text-sm text-neutral-700">
-                Reference: {reference}
-              </p>
               <Link
                 href="/#private-briefing"
                 className="mt-4 inline-block underline"

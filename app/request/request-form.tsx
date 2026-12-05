@@ -142,26 +142,28 @@ export function RequestForm({
           </p>
         )}
       </fieldset>
-      <label htmlFor="briefing-message">
-        Message <span className={"text-neutral-600"}>(optional)</span>
-      </label>
-      <textarea
-        className="mt-2 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-500"
-        id="briefing-message"
-        name="message"
-        rows={4}
-        maxLength={3000}
-        defaultValue={state.values.message}
-        aria-invalid={Boolean(state.fieldErrors.message)}
-        aria-describedby={
-          state.fieldErrors.message ? "error-message" : undefined
-        }
-      />
-      {state.fieldErrors.message && (
-        <p id="error-message" className={"mt-2 text-sm text-red-700"}>
-          {state.fieldErrors.message}
-        </p>
-      )}
+      <div>
+        <label htmlFor="briefing-message" className="block">
+          Message <span className={"text-neutral-600"}>(optional)</span>
+        </label>
+        <textarea
+          className="mt-2 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-500"
+          id="briefing-message"
+          name="message"
+          rows={4}
+          maxLength={3000}
+          defaultValue={state.values.message}
+          aria-invalid={Boolean(state.fieldErrors.message)}
+          aria-describedby={
+            state.fieldErrors.message ? "error-message" : undefined
+          }
+        />
+        {state.fieldErrors.message && (
+          <p id="error-message" className={"mt-2 text-sm text-red-700"}>
+            {state.fieldErrors.message}
+          </p>
+        )}
+      </div>
       <div hidden aria-hidden="true">
         <label htmlFor="company_website">Company website</label>
         <input
