@@ -14,13 +14,13 @@ export function HomePeopleSection() {
               Chris Chetty
             </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-600 md:text-lg">
-              Founder
+              Founder, Chetty Holdings
             </p>
             <Link
               href="/people"
               className="mt-8 inline-flex rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800"
             >
-              Leadership
+              Read Chris’s Bio
             </Link>
           </div>
 

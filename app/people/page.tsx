@@ -16,7 +16,31 @@ export default function PeoplePage() {
           <h2 className="text-2xl font-semibold text-neutral-900">
             Chris Chetty
           </h2>
-          <p>Founder</p>
+          <p>Founder, Chetty Holdings</p>
+          <p>
+            Some of the best investment opportunities begin with a problem customers
+            have learned to work around. A process takes too long, a service is
+            harder to access than it should be, or an industry has done things the
+            same way for so long that few people question it. Chris Chetty founded
+            Chetty Holdings to back businesses that see those problems clearly and
+            have a practical way to solve them.
+          </p>
+          <p>
+            Disruption can be as simple as giving customers back hours of their time
+            or making a valuable service easier to access. Chris looks for founders
+            and operators who understand where their customers struggle, can show
+            that their solution makes a meaningful difference, and have the
+            discipline to build a lasting business around it.
+          </p>
+          <p>
+            The vision for Chetty Holdings is to build a diversified portfolio of
+            businesses by pairing long-term capital with hands-on support. That
+            means working alongside operators to strengthen what already works,
+            solve the problems holding the business back, and grow at a pace the
+            business can sustain. For Chris, the measure of a good investment is
+            whether the business becomes stronger because of the partnership and
+            more valuable to the people it serves.
+          </p>
         </div>
       </div>
       <section className="border-t border-neutral-200 bg-white">

@@ -15,7 +15,8 @@ CLIENT-REQUESTED CHANGES RETAINED
 - Navigation: Investment Approach (/platform), Sectors (/#sectors), Leadership
   (/people), Capital Partnerships (/#capital-partnerships).
 - Request a Private Briefing primary action and Explore Our Investment Approach.
-- Leadership names Chris Chetty as Founder. No unverified bios or roles added.
+- Leadership features only Chris Chetty, Founder, Chetty Holdings, with the
+  complete three-paragraph bio supplied by the client on the /people page.
 - Requested form fields with optional message; old phone/check-size fields removed.
   Partner type, role and horizon use free text because no options were supplied.
   Other specified fields are required as an implementation interpretation.
@@ -41,7 +42,6 @@ LOCAL VALIDATION
 
 REMAINING BEFORE LAUNCH
 - Client/counsel review of Capital Partnerships, Privacy and Disclosures.
-- Verified leadership responsibilities and experience if fuller profiles are wanted.
 - Recipient confirmed as info@chettygroup.com and set in local env files. Apply
   IR_INBOX_EMAIL to hosting at release; verify sender, Turnstile and actual delivery.
 - Resolve existing Cloudflare build compatibility: the installed adapter rejected
