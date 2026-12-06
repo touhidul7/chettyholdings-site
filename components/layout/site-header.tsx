@@ -23,7 +23,6 @@ export const SITE_HEADER_HERO_TOP_CLASS = "pt-32 md:pt-36";
 const nav = [
   { href: "/platform", label: "Investment Approach" },
   { href: "/#sectors", label: "Sectors" },
-  { href: "/people", label: "Leadership" },
   { href: "/#capital-partnerships", label: "Capital Partnerships" },
 ] as const;
 

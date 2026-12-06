@@ -6,31 +6,45 @@
   "sectors": [
     {
       "title": "Sports, Media & Live Entertainment",
-      "copy": "We believe lasting sports businesses are built around reasons for people to return: fans who follow a league, athletes who invest in their development, and sponsors who can see the value of reaching those audiences. We look for opportunities across leagues, live events, athlete development, sports facilities, media rights and sports intelligence. Chetty Holdings can bring operators and commercial partners together, build revenue through participation, sponsorship, media and licensing, and use attendance, utilization and renewal data to decide where expansion makes sense."
+      "copy": "We believe lasting sports businesses are built around reasons for people to return: fans who follow a league, athletes who invest in their development, and sponsors who can see the value of reaching those audiences. We look for opportunities across leagues, live events, athlete development, sports facilities, media rights and sports intelligence. Chetty Holdings can bring operators and commercial partners together, build revenue through participation, sponsorship, media and licensing, and use attendance, utilization and renewal data to decide where expansion makes sense.",
+      "slug": "sports",
+      "thesis": "League rights and live events can earn across ticketing, media and sponsorship. Repeat attendance and sponsor renewals guide expansion."
     },
     {
       "title": "Real Estate & Property Operations",
-      "copy": "We believe real estate value is created through the day-to-day work of leasing, managing and improving properties. We look for acquisitions and operating partnerships where better property management, disciplined construction oversight or targeted improvements can strengthen cash flow. Chetty Holdings can help assess acquisition and financing terms, phase capital projects and track occupancy, net operating income and debt service against the original underwriting."
+      "copy": "We believe real estate value is created through the day-to-day work of leasing, managing and improving properties. We look for acquisitions and operating partnerships where better property management, disciplined construction oversight or targeted improvements can strengthen cash flow. Chetty Holdings can help assess acquisition and financing terms, phase capital projects and track occupancy, net operating income and debt service against the original underwriting.",
+      "slug": "real-estate",
+      "thesis": "Leasing, property management and construction oversight can improve operating income. We assess occupancy and debt service before committing to an acquisition."
     },
     {
       "title": "Applied AI & Business Services",
-      "copy": "We see opportunity in specialized businesses that customers already depend on, from digital marketing and web services to accounting, advisory, technology and field services. Chetty Holdings can help source and integrate acquisitions, give operators better financial visibility, and apply automation where it improves a specific part of service delivery. We would judge those improvements by customer retention, turnaround time and operating margins."
+      "copy": "We see opportunity in specialized businesses that customers already depend on, from digital marketing and web services to accounting, advisory, technology and field services. Chetty Holdings can help source and integrate acquisitions, give operators better financial visibility, and apply automation where it improves a specific part of service delivery. We would judge those improvements by customer retention, turnaround time and operating margins.",
+      "slug": "business-services",
+      "thesis": "Recurring service contracts can support selective acquisitions. We assess customer retention, margins and the work required to integrate each business."
     },
     {
       "title": "Food & Consumer Packaged Goods",
-      "copy": "We believe enduring food businesses combine products people buy repeatedly with the ability to manufacture and distribute them reliably. That creates opportunities across branded foods, specialty ingredients, production and wholesale distribution. Chetty Holdings can help operators improve sourcing and production, build relationships with retailers and distributors, and use repeat orders, contribution margins and inventory turns to decide when to expand."
+      "copy": "We believe enduring food businesses combine products people buy repeatedly with the ability to manufacture and distribute them reliably. That creates opportunities across branded foods, specialty ingredients, production and wholesale distribution. Chetty Holdings can help operators improve sourcing and production, build relationships with retailers and distributors, and use repeat orders, contribution margins and inventory turns to decide when to expand.",
+      "slug": "consumer",
+      "thesis": "Repeat purchases matter when manufacturers can fill orders profitably. We examine retail demand, distribution costs and the cash tied up in inventory."
     },
     {
       "title": "Life Sciences & Therapeutics",
-      "copy": "We believe therapeutic research can create lasting value when credible science addresses a clear unmet need. We look for programs where the quality of the evidence, the strength of the intellectual property and a realistic regulatory pathway justify further development. Chetty Holdings can bring in specialist advisors and strategic partners, evaluate licensing opportunities and tie funding decisions to defined research, regulatory or commercial milestones."
+      "copy": "We believe therapeutic research can create lasting value when credible science addresses a clear unmet need. We look for programs where the quality of the evidence, the strength of the intellectual property and a realistic regulatory pathway justify further development. Chetty Holdings can bring in specialist advisors and strategic partners, evaluate licensing opportunities and tie funding decisions to defined research, regulatory or commercial milestones.",
+      "slug": "life-sciences",
+      "thesis": "Research merits further capital when the evidence supports the next development milestone. We assess intellectual property, the regulatory pathway and licensing opportunities."
     },
     {
       "title": "Mobility Data & Road Intelligence",
-      "copy": "Reliable information about road conditions can help fleets, infrastructure operators and public agencies decide where to deploy people and resources. We see an opportunity in data products that offer dependable coverage and solve a recurring problem for paying customers. Chetty Holdings can connect developers with pilot partners, evaluate data quality and usage rights, and shape licensing models around what customers find valuable enough to pay for."
+      "copy": "Reliable information about road conditions can help fleets, infrastructure operators and public agencies decide where to deploy people and resources. We see an opportunity in data products that offer dependable coverage and solve a recurring problem for paying customers. Chetty Holdings can connect developers with pilot partners, evaluate data quality and usage rights, and shape licensing models around what customers find valuable enough to pay for.",
+      "slug": "mobility",
+      "thesis": "Road data can serve fleets and public agencies through licensing. We look for reliable coverage, clear usage rights and pilots that demonstrate customer demand."
     },
     {
       "title": "Collectibles & Specialty Commerce",
-      "copy": "Collectibles markets attract committed buyers, yet reliable sourcing, inventory visibility and fulfillment can be uneven. We see room for businesses that make specialty transactions more dependable while improving the economics of each sale. Chetty Holdings can help develop supplier relationships and buyer channels, strengthen inventory and fulfillment controls, and track completed transactions, inventory margins and cash conversion before expanding into new categories."
+      "copy": "Collectibles markets attract committed buyers, yet reliable sourcing, inventory visibility and fulfillment can be uneven. We see room for businesses that make specialty transactions more dependable while improving the economics of each sale. Chetty Holdings can help develop supplier relationships and buyer channels, strengthen inventory and fulfillment controls, and track completed transactions, inventory margins and cash conversion before expanding into new categories.",
+      "slug": "collectibles",
+      "thesis": "Specialty commerce depends on buying inventory well and reaching committed buyers. Completed sales, net margins and time to payment guide investment."
     }
   ]
 }
