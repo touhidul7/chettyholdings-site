@@ -6,6 +6,7 @@ import {
   SectorGrid,
 } from "@/components/layout/investment-sections";
 import { HomeIntroductionRequestSection } from "@/components/layout/home-introduction-request-section";
+import { HomePeopleSection } from "@/components/layout/home-people-section";
 import { HomePartnershipSection } from "@/components/layout/home-partnership-section";
 import { IntroductionScrollEffects } from "@/components/layout/introduction-scroll-effects";
 import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
@@ -69,6 +70,29 @@ export default async function HomePage({
         <SectorGrid overview />
 
         <HomePartnershipSection />
+
+        <section className="border-t border-neutral-200 bg-white">
+          <div className="mx-auto max-w-5xl px-4 py-16 md:py-20">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-700">
+                Introductions
+              </h2>
+              <p className="mt-5 text-2xl font-semibold tracking-tight text-neutral-900 md:text-3xl">
+                Share what you&apos;re working toward
+              </p>
+              <p className="mt-4 text-base leading-relaxed text-neutral-700 md:text-lg">
+                Tell us about your mandate, timeline, and how you like to partner.
+                We read every submission and reply when there&apos;s a genuine fit—no
+                noise, no boilerplate.
+              </p>
+              <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800">
+                Request a Private Briefing
+              </IntroductionRequestLink>
+            </div>
+          </div>
+        </section>
+
+        <HomePeopleSection />
 
         <HomeIntroductionRequestSection
           success={success}

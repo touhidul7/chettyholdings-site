@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/config/site";
 
 /** Per spec: /request is omitted from sitemap. */
-const PATHS = ["/", "/platform", "/privacy", "/disclosures"] as const;
+const PATHS = ["/", "/platform", "/people", "/privacy", "/disclosures"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl().origin;

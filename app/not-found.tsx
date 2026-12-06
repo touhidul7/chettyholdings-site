@@ -7,7 +7,7 @@ export default function NotFound() {
     <PageShell>
       <div className="mx-auto max-w-2xl px-4 py-24">
         <h1 className="text-2xl font-semibold text-neutral-900">Page not found</h1>
-        <p className="mt-4 text-neutral-600">
+        <p className="mt-4 text-neutral-700">
           The page you requested does not exist.
         </p>
         <Link

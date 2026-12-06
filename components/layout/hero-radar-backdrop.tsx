@@ -93,7 +93,7 @@ export function HeroRadarBackdrop() {
         style={{ left: HERO_TEXT_ALIGN_LEFT }}
       />
 
-      <div className="absolute inset-0 z-[3] flex items-end justify-center pb-3 md:pb-4">
+      <div className="absolute inset-0 z-[3] flex items-end justify-center pb-3 opacity-10 md:pb-4 md:opacity-100">
         <div className={RADAR_CLUSTER_CLASS}>
           <div
             ref={hubRef}

@@ -15,7 +15,7 @@ export default function PrivacyPage() {
         <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
           Privacy
         </h1>
-        <p className="mt-3 text-sm text-neutral-600">
+        <p className="mt-3 text-sm text-neutral-700">
           Last updated: December 5, 2026
         </p>
         <div className="mt-8 max-w-none space-y-10 text-sm leading-relaxed text-neutral-700">

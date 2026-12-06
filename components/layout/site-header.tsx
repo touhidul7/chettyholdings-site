@@ -23,6 +23,7 @@ export const SITE_HEADER_HERO_TOP_CLASS = "pt-32 md:pt-36";
 const nav = [
   { href: "/platform", label: "Investment Approach" },
   { href: "/#sectors", label: "Sectors" },
+  { href: "/people", label: "Leadership" },
   { href: "/#capital-partnerships", label: "Capital Partnerships" },
 ] as const;
 
@@ -104,7 +105,7 @@ export function SiteHeader() {
               className={
                 overlayOnHero
                   ? "text-sm text-neutral-300 hover:text-white"
-                  : "text-sm text-neutral-600 hover:text-neutral-900"
+                  : "text-sm text-neutral-700 hover:text-neutral-900"
               }
             >
               {item.label}
@@ -131,6 +132,11 @@ export function SiteHeader() {
             Menu
           </summary>
           <div
+            onClick={(event) => {
+              if (event.target instanceof Element && event.target.closest("a")) {
+                event.currentTarget.closest("details")?.removeAttribute("open");
+              }
+            }}
             className={
               overlayOnHero
                 ? "absolute right-0 z-10 mt-2 w-56 rounded-md border border-neutral-700 bg-neutral-950 p-3 shadow-lg"

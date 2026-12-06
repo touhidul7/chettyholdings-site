@@ -23,7 +23,7 @@ export default function Error({
         <h1 className="text-2xl font-semibold text-neutral-900">
           Something went wrong
         </h1>
-        <p className="mt-4 text-neutral-600">
+        <p className="mt-4 text-neutral-700">
           Please try again or email{" "}
           <a
             href="mailto:info@chettygroup.com"

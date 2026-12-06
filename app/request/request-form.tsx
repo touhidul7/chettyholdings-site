@@ -144,7 +144,7 @@ export function RequestForm({
       </fieldset>
       <div>
         <label htmlFor="briefing-message" className="block">
-          Message <span className={"text-neutral-600"}>(optional)</span>
+          Message <span className={"text-neutral-700"}>(optional)</span>
         </label>
         <textarea
           className="mt-2 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-500"

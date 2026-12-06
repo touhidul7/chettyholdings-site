@@ -1,53 +1,66 @@
-CHETTY HOLDINGS - LIMITED REFRESH STATUS
-Updated December 5, 2026
+﻿CHETTY HOLDINGS - REQUIREMENTS REVIEW
+7 December 2026 | Local revision for preview
 
-CORRECTED SCOPE
-The earlier redesign was withdrawn at the user's request. The existing image
-logo, dark radar hero, typography, palette, page widths, footer, rounded buttons,
-leadership photo, and original page shells are restored. No new monogram, serif
-style, brass palette, architectural hero, or replacement social artwork remains.
-The original /platform and /people pages are preserved, not redirected.
+Sources: original website and pre-refresh routes; December website refresh brief;
+November 30 growth strategy deck; December 2 asset schedule; subsequent client
+instructions about leadership, the test URL, the briefing inbox and publication.
 
-CLIENT-REQUESTED CHANGES RETAINED
-- Exact supplied headline and introduction, Investment Approach and Capital
-  Partnerships copy, and all seven full sector descriptions.
-- Static seven-sector grid in place of the company carousels and company listings.
-- Navigation: Investment Approach (/platform), Sectors (/#sectors), Leadership
-  (/people), Capital Partnerships (/#capital-partnerships).
-- Request a Private Briefing primary action and Explore Our Investment Approach.
-- Leadership features only Chris Chetty, Founder, Chetty Holdings, with the
-  complete three-paragraph bio supplied by the client on the /people page.
-- Requested form fields with optional message; old phone/check-size fields removed.
-  Partner type, role and horizon use free text because no options were supplied.
-  Other specified fields are required as an implementation interpretation.
-- Form validation, designated-inbox email body and on-screen receipt. The form
-  does not claim success without email-provider acceptance. Existing public email
-  and the confirmed briefing recipient are info@chettygroup.com. Actual delivery
-  still requires verification.
-- Legal drafting notes removed and collected-fields description updated, retaining
-  existing legal wording and layout. Counsel approval is still outstanding.
-- Company identifiers and company imagery removed from publicly served content.
-  Retired assets remain recoverable in docs/archive/pre-refresh-assets, not public.
-- Metadata/discovery text aligned with the supplied positioning. Existing favicon
-  and original logo assets preserved.
+Pages and navigation
+- Home, Platform (/platform), People (/people), Privacy and Disclosures are
+  standalone pages. The refresh brief calls the two main interior pages
+  Investment Approach and Leadership. The original /request entry point
+  continues to send visitors to the homepage form.
+- The header links to Investment Approach, Sectors, Leadership, Capital
+  Partnerships and Request a Private Briefing. The original site presented
+  Partnership and the form on the homepage. The homepage retains its
+  introductions section and its link to the standalone People URL.
 
-LOCAL VALIDATION
-- Five mocked form/delivery/security tests pass.
-- Next.js production build, type checking and lint pass.
-- Browser checks pass at 320, 390, 768, 1024 and 1440px. Original light/dark logo
-  files and dark hero were verified; supplied copy and seven sectors match;
-  /platform and /people return their own pages; form validation and bot-failure
-  behavior pass. Desktop/mobile screenshots include the loaded original photo.
-- No real emails sent. No production deployment or remote site changes performed.
+Public content
+- The supplied headline, intro, approach, partnership paragraph and seven
+  detailed sector descriptions are in the shared content file. The static
+  homepage sector overview links to the full theses on Platform.
+- Sports covers athlete development and sports intelligence. Property includes
+  construction oversight. Business services includes selective acquisitions.
+  Food covers manufacturing and distribution. The other sectors are life
+  sciences, mobility data and collectibles. Legacy defence is excluded.
+- The public strategy describes operating income, underwriting, reserves,
+  staged investment and operating support. The asset schedule distinguishes
+  current interests, sponsor assets and proposed transactions. Company names,
+  ownership figures, financing terms and forecasts stay out of public copy.
+- Chris's latest direction supersedes his earlier request to feature his bio.
+  Leadership describes capital decisions and operating responsibilities. Names,
+  individual biographies and team portraits are omitted.
+- The original brief specified a CH monogram, warm white, charcoal and restrained
+  brass. Later direction prioritized the original brand. The implementation uses
+  the existing CH mark, wordmark, palette, radar hero and unbranded photography.
+  Client visual acceptance is still needed.
 
-REMAINING BEFORE LAUNCH
-- Client/counsel review of Capital Partnerships, Privacy and Disclosures.
-- Recipient confirmed as info@chettygroup.com and set in local env files. Apply
-  IR_INBOX_EMAIL to hosting at release; verify sender, Turnstile and actual delivery.
-- Resolve existing Cloudflare build compatibility: the installed adapter rejected
-  Next.js 15.5.18 as unsupported. No bypass or dependency upgrade was performed.
-- Production domain-variant, redirect and form checks; then search reindexing.
-- Private diligence materials require client-supplied verified ownership and terms.
+Briefing form and release
+- The form collects name, organization, email, partner type, preferred role,
+  time horizon and sectors. Message is optional. The on-screen confirmation
+  omits the tracking number. Recipient settings are environment-specific.
+- The designated inbox is info@chettygroup.com. A test inquiry was submitted
+  on the previous preview according to the developer. Receipt in that mailbox
+  has not been confirmed in this conversation.
+- Client/counsel review of Capital Partnerships, Privacy and Disclosures is a
+  release item. Private diligence preparation is covered in
+  private-briefing-preparation.txt. Transaction-specific ownership, terms,
+  liquidity, downside and governance must use approved private materials.
+- The client controls publication. After release, check both production domain
+  variants, redirects and form delivery, then request search reindexing.
 
-LOCAL REVIEW
-Run npm run dev, then visit http://localhost:3000/.
+Verification of the corrected local build - 7 December
+- Production build, repository lint and five form tests passed.
+- Chrome and Playwright WebKit each rendered all five pages at 320, 390, 768,
+  1024 and 1440 CSS pixels. Checks covered standalone routes, header clearance,
+  horizontal overflow, image loading, internal links, section anchors and copy.
+  The mobile and desktop automated accessibility scans reported no violations
+  under the WCAG 2 A/AA and 2.1 AA rules tested.
+- Local browser submissions exercised required fields, security-check failure,
+  retained form entries, accepted submission, visible receipt and reset with
+  simulated verification and email services.
+- Fixed the mobile menu staying open on same-page navigation, low-contrast
+  secondary text, and competing radar details behind the mobile introduction.
+- The shared Vercel URL still serves the earlier /people redirect. Its form
+  widget appeared and submit was enabled. Verify the corrected preview after
+  deployment. Client confirmation of inbox receipt remains outstanding.

@@ -15,17 +15,17 @@ function load(relative) {
       esModuleInterop: true,
     },
   }).outputText;
-  const module = { exports: {} };
+  const testModule = { exports: {} };
   const localRequire = (id) =>
     id.startsWith("@/")
       ? require(path.resolve(__dirname, "..", id.slice(2)))
       : require(id);
   new Function("require", "module", "exports", code)(
     localRequire,
-    module,
-    module.exports,
+    testModule,
+    testModule.exports,
   );
-  return module.exports;
+  return testModule.exports;
 }
 const { parseAndValidateRequest, SECTOR_OPTIONS } = load(
   "lib/request/schema.ts",
