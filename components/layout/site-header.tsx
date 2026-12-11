@@ -35,6 +35,7 @@ export function SiteHeader() {
   const [scrolledBeyondHero, setScrolledBeyondHero] = useState(
     () => pathname !== "/",
   );
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useLayoutEffect(() => {
     if (!isHome) {
@@ -121,19 +122,50 @@ export function SiteHeader() {
             Request a Private Briefing
           </IntroductionRequestLink>
         </nav>
-        <details className="relative lg:hidden">
+        <details
+          className="relative lg:hidden"
+          onToggle={(event) => setMobileMenuOpen(event.currentTarget.open)}
+        >
           <summary
             className={
               overlayOnHero
-                ? "cursor-pointer list-none rounded-md border border-neutral-600 px-3 py-2 text-sm text-neutral-100"
-                : "cursor-pointer list-none rounded-md border border-neutral-200 px-3 py-2 text-sm text-neutral-800"
+                ? "flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-neutral-600 text-neutral-100 hover:bg-neutral-900/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                : "flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-md border border-neutral-200 text-neutral-800 hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900"
             }
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
           >
-            Menu
+            {mobileMenuOpen ? (
+              <svg
+                aria-hidden="true"
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="m6 6 12 12M18 6 6 18" />
+              </svg>
+            ) : (
+              <svg
+                aria-hidden="true"
+                className="h-5 w-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
           </summary>
           <div
             onClick={(event) => {
-              if (event.target instanceof Element && event.target.closest("a")) {
+              if (
+                event.target instanceof Element &&
+                event.target.closest("a")
+              ) {
                 event.currentTarget.closest("details")?.removeAttribute("open");
               }
             }}

@@ -73,29 +73,60 @@ export function SectorGrid({ overview = false }: { overview?: boolean }) {
           Investment sectors
         </h2>
         <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
-          {brief.sectors.map(({ title, copy, thesis, slug }) => (
-            <article
-              id={slug}
-              key={slug}
-              className="scroll-mt-28 border-t border-neutral-200 pt-6"
-            >
-              <h3 className="text-lg font-semibold text-neutral-900">
-                {overview ? (
-                  <Link
-                    className="underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900"
-                    href={`/platform#${slug}`}
+          {brief.sectors.map(
+            ({ title, copy, thesis, slug, image, imageAlt }) => (
+              <article
+                id={slug}
+                key={slug}
+                className="scroll-mt-28 border-t border-neutral-200 pt-6"
+              >
+                <div
+                  className={`grid items-start gap-4 ${
+                    overview
+                      ? "grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(6rem,34%)]"
+                      : "grid-cols-1"
+                  }`}
+                >
+                  <div className={overview ? "order-2 md:order-1" : "order-2"}>
+                    <h3 className="text-lg font-semibold text-neutral-900">
+                      {overview ? (
+                        <Link
+                          className="underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900"
+                          href={`/platform#${slug}`}
+                        >
+                          {title}
+                        </Link>
+                      ) : (
+                        title
+                      )}
+                    </h3>
+                    <p className="mt-3 text-base leading-relaxed text-neutral-700">
+                      {overview ? thesis : copy}
+                    </p>
+                  </div>
+                  <div
+                    className={`relative overflow-hidden bg-neutral-100 ${
+                      overview
+                        ? "order-1 aspect-[16/7] md:order-2 md:aspect-square"
+                        : "order-1 aspect-[16/7]"
+                    }`}
                   >
-                    {title}
-                  </Link>
-                ) : (
-                  title
-                )}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-neutral-700">
-                {overview ? thesis : copy}
-              </p>
-            </article>
-          ))}
+                    <Image
+                      src={image}
+                      alt={imageAlt}
+                      fill
+                      sizes={
+                        overview
+                          ? "(min-width: 768px) 10rem, 100vw"
+                          : "(min-width: 768px) 24rem, 100vw"
+                      }
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+              </article>
+            ),
+          )}
         </div>
       </div>
     </section>

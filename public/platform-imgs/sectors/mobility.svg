@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <linearGradient id="ground" x1="80" y1="80" x2="720" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F2F6F7"/>
+      <stop offset="1" stop-color="#DCE8EA"/>
+    </linearGradient>
+    <linearGradient id="road" x1="227" y1="98" x2="603" y2="716" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#555D62"/>
+      <stop offset="1" stop-color="#30383D"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#ground)"/>
+  <path d="M92 235 220 157l94 56-125 79-97-57ZM483 100l204 128-91 57-203-128 90-57ZM95 554l123-76 96 59-124 78-95-61ZM497 573l184-114 80 50-183 116-81-52Z" fill="#CBD9DC"/>
+  <path d="M315 38c42 66 66 123 67 178 1 57-42 96-74 142-34 48-40 94-7 144 37 56 105 85 120 148 5 23 0 51-12 87h148c30-77 31-140 6-192-30-62-98-99-119-148-18-43 5-72 38-115 41-53 77-113 70-189-5-53-27-105-60-155H315Z" fill="url(#road)"/>
+  <path d="M397 75c31 57 47 104 48 146 1 45-36 81-68 126-40 56-53 116-9 183 37 56 103 85 121 143" stroke="#E8ECEB" stroke-width="8" stroke-linecap="round" stroke-dasharray="26 28"/>
+  <path d="m161 339 93-57M514 345l127-79M154 669l107-67M505 673l106-67" stroke="#A8BBC0" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="254" cy="282" r="37" fill="#00A7C6"/>
+  <circle cx="254" cy="282" r="13" fill="white"/>
+  <circle cx="642" cy="266" r="30" fill="#D6A94E"/>
+  <circle cx="642" cy="266" r="10" fill="white"/>
+  <circle cx="262" cy="602" r="32" fill="#00A7C6"/>
+  <circle cx="262" cy="602" r="11" fill="white"/>
+  <circle cx="611" cy="606" r="27" fill="#D6A94E"/>
+  <circle cx="611" cy="606" r="9" fill="white"/>
+  <path d="M254 245v74M217 282h74M642 236v60M612 266h60M262 570v64M230 602h64M611 579v54M584 606h54" stroke="white" stroke-opacity=".48" stroke-width="3"/>
+</svg>
