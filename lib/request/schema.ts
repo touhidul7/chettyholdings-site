@@ -1,5 +1,17 @@
 import brief from "@/lib/content/website.json";
-export const SECTOR_OPTIONS = brief.sectors.map(({ title }) => title);
+export const PARTNER_TYPE_OPTIONS = [
+  "Family office",
+  "Private investor",
+  "High-net-worth individual",
+  "Institutional investor",
+  "Strategic partner",
+  "Business owner / operator",
+  "Other",
+] as const;
+export const SECTOR_OPTIONS = [
+  ...brief.sectors.map(({ title }) => title),
+  "Holding Company / Diversified Portfolio",
+];
 export type RequestFormValues = {
   name: string;
   organization: string;
@@ -68,11 +80,12 @@ export function parseAndValidateRequest(
     preferredRole: 150,
     timeHorizon: 150,
   } as const;
+  const requiredFields = new Set(["name", "partnerType"]);
   for (const [key, max] of Object.entries(textFields) as [
     keyof typeof textFields,
     number,
   ][]) {
-    if (!values[key] || values[key].length > max)
+    if ((requiredFields.has(key) && !values[key]) || values[key].length > max)
       fieldErrors[key] = `Enter a value between 1 and ${max} characters.`;
   }
   if (
@@ -81,11 +94,15 @@ export function parseAndValidateRequest(
   )
     fieldErrors.email = "Enter a valid email address.";
   if (
-    !sectors.length ||
+    values.partnerType &&
+    !PARTNER_TYPE_OPTIONS.some((option) => option === values.partnerType)
+  )
+    fieldErrors.partnerType = "Choose one of the listed partner types.";
+  if (
     sectors.length > SECTOR_OPTIONS.length ||
     sectors.some((v) => typeof v !== "string" || !SECTOR_OPTIONS.includes(v))
   )
-    fieldErrors.sectors = "Choose at least one of the listed sectors.";
+    fieldErrors.sectors = "Choose from the listed sectors.";
   if (values.message.length > 3000)
     fieldErrors.message = "Keep your message to 3,000 characters or fewer.";
   return Object.keys(fieldErrors).length

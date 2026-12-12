@@ -8,26 +8,53 @@ import {
 } from "@/app/request/actions";
 import {
   getInitialRequestFormValues,
+  PARTNER_TYPE_OPTIONS,
   SECTOR_OPTIONS,
 } from "@/lib/request/schema";
 
 const fields = [
-  { name: "name", label: "Name", max: 100, autoComplete: "name" },
+  {
+    name: "name",
+    label: "Name",
+    max: 100,
+    autoComplete: "name",
+    required: true,
+  },
   {
     name: "organization",
     label: "Organization",
     max: 200,
     autoComplete: "organization",
+    required: false,
   },
-  { name: "email", label: "Email", max: 254, autoComplete: "email" },
-  { name: "partnerType", label: "Partner type", max: 150, autoComplete: "off" },
   {
-    name: "preferredRole",
-    label: "Preferred role",
+    name: "email",
+    label: "Email",
+    max: 254,
+    autoComplete: "email",
+    required: true,
+  },
+  {
+    name: "partnerType",
+    label: "Partner Type",
     max: 150,
     autoComplete: "off",
+    required: true,
   },
-  { name: "timeHorizon", label: "Time horizon", max: 150, autoComplete: "off" },
+  {
+    name: "preferredRole",
+    label: "Preferred Role",
+    max: 150,
+    autoComplete: "off",
+    required: false,
+  },
+  {
+    name: "timeHorizon",
+    label: "Time Horizon",
+    max: 150,
+    autoComplete: "off",
+    required: false,
+  },
 ] as const;
 
 export function RequestForm({
@@ -56,7 +83,7 @@ export function RequestForm({
   return (
     <form action={formAction} className={"mt-10 space-y-8"} noValidate>
       <p className={"text-sm text-neutral-700"}>
-        All fields are required except the message. Select one or more sectors.
+        Fields marked optional can be left blank.
       </p>
       {hasErrors && (
         <div
@@ -82,30 +109,50 @@ export function RequestForm({
         </div>
       )}
       <div className={"grid gap-6 md:grid-cols-2"}>
-        {fields.map(({ name, label, max, autoComplete }) => (
-          <div
-            key={name}
-            className={
-              name === "email" || name === "timeHorizon"
-                ? "md:col-span-2"
-                : undefined
-            }
-          >
-            <label htmlFor={`briefing-${name}`}>{label}</label>
-            <input
-              className="mt-2 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-500"
-              id={`briefing-${name}`}
-              name={name}
-              type={name === "email" ? "email" : "text"}
-              autoComplete={autoComplete}
-              maxLength={max}
-              defaultValue={state.values[name]}
-              required
-              aria-invalid={Boolean(state.fieldErrors[name])}
-              aria-describedby={
-                state.fieldErrors[name] ? `error-${name}` : undefined
-              }
-            />
+        {fields.map(({ name, label, max, autoComplete, required }) => (
+          <div key={name}>
+            <label htmlFor={`briefing-${name}`} className="block font-medium">
+              {label}{" "}
+              <span className="font-normal text-neutral-600">
+                ({required ? "required" : "optional"})
+              </span>
+            </label>
+            {name === "partnerType" ? (
+              <select
+                className="mt-2 w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-500"
+                id={`briefing-${name}`}
+                name={name}
+                autoComplete={autoComplete}
+                defaultValue={state.values[name]}
+                required={required}
+                aria-invalid={Boolean(state.fieldErrors[name])}
+                aria-describedby={
+                  state.fieldErrors[name] ? `error-${name}` : undefined
+                }
+              >
+                <option value="">Select a partner type</option>
+                {PARTNER_TYPE_OPTIONS.map((partnerType) => (
+                  <option key={partnerType} value={partnerType}>
+                    {partnerType}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <input
+                className="mt-2 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:outline-none focus:ring-1 focus:ring-neutral-500"
+                id={`briefing-${name}`}
+                name={name}
+                type={name === "email" ? "email" : "text"}
+                autoComplete={autoComplete}
+                maxLength={max}
+                defaultValue={state.values[name]}
+                required={required}
+                aria-invalid={Boolean(state.fieldErrors[name])}
+                aria-describedby={
+                  state.fieldErrors[name] ? `error-${name}` : undefined
+                }
+              />
+            )}
             {state.fieldErrors[name] && (
               <p id={`error-${name}`} className={"mt-2 text-sm text-red-700"}>
                 {state.fieldErrors[name]}
@@ -123,7 +170,10 @@ export function RequestForm({
         }
         aria-invalid={Boolean(state.fieldErrors.sectors)}
       >
-        <legend>Sectors of interest</legend>
+        <legend>
+          Sectors of Interest{" "}
+          <span className="font-normal text-neutral-600">(optional)</span>
+        </legend>
         {SECTOR_OPTIONS.map((title) => (
           <label key={title} className="flex items-start gap-3 py-1">
             <input

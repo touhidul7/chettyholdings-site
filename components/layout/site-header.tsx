@@ -21,7 +21,7 @@ export const SITE_HEADER_TOP_OFFSET_CLASS = "pt-20 md:pt-24";
 export const SITE_HEADER_HERO_TOP_CLASS = "pt-32 md:pt-36";
 
 const nav = [
-  { href: "/platform", label: "Investment Approach" },
+  { href: "/platform", label: "Investment Philosophy" },
   { href: "/#sectors", label: "Sectors" },
   { href: "/people", label: "Leadership" },
   { href: "/#capital-partnerships", label: "Capital Partnerships" },

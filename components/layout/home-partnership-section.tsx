@@ -1,7 +1,32 @@
 import brief from "@/lib/content/website.json";
-import { IntroductionRequestLink } from "./introduction-request-link";
 
 export function HomePartnershipSection() {
+  const structures = [
+    {
+      title: "Holding Company Investments",
+      description:
+        "Participation across a diversified portfolio of businesses.",
+    },
+    {
+      title: "Direct Investments",
+      description: "Investment in selected operating companies.",
+    },
+    {
+      title: "Co-Investments",
+      description:
+        "Participation alongside Chetty Holdings in specific acquisitions.",
+    },
+    {
+      title: "Strategic Joint Ventures",
+      description:
+        "Partnerships combining capital, expertise and operating capabilities.",
+    },
+    {
+      title: "Private Credit",
+      description: "Select structured financing opportunities.",
+    },
+  ];
+
   return (
     <section
       id="capital-partnerships"
@@ -14,9 +39,19 @@ export function HomePartnershipSection() {
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-neutral-700">
           {brief.partnerships}
         </p>
-        <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800">
-          Request a Private Briefing
-        </IntroductionRequestLink>
+        <h3 className="mt-10 text-lg font-semibold text-neutral-900">
+          Flexible Partnership Structures
+        </h3>
+        <dl className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {structures.map(({ title, description }) => (
+            <div key={title} className="border-t border-neutral-300 pt-4">
+              <dt className="font-medium text-neutral-900">{title}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-neutral-700">
+                {description}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

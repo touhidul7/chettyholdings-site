@@ -20,39 +20,35 @@ export function InvestmentApproachSection() {
         </div>
         <div>
           <h2 className="text-3xl font-semibold tracking-tight text-neutral-900">
-            Investment and growth strategy
+            Investment Philosophy
           </h2>
           <dl className="mt-8 divide-y divide-neutral-200">
             <div className="pb-5">
               <dt className="font-semibold text-neutral-900">
-                Build on operating income
+                Acquire with conviction
               </dt>
               <dd className="mt-2 leading-relaxed text-neutral-700">
-                We look for businesses with repeat customers and properties with
-                durable rental income. Growth can come from improving
-                operations, widening distribution or acquiring a complementary
-                business.
+                We identify businesses with the potential to grow through
+                focused ownership, strong leadership and operational
+                improvement.
               </dd>
             </div>
             <div className="py-5">
               <dt className="font-semibold text-neutral-900">
-                Fund the next milestone
+                Allocate capital with discipline
               </dt>
               <dd className="mt-2 leading-relaxed text-neutral-700">
-                In research and technology, the next commitment depends on what
-                a pilot, a technical result or a paying customer demonstrates.
-                We plan for follow-on capital as the evidence develops.
+                We assess each opportunity on its merits and direct resources
+                toward the initiatives that support sustainable growth.
               </dd>
             </div>
             <div className="pt-5">
               <dt className="font-semibold text-neutral-900">
-                Underwrite each investment separately
+                Build for long-term value
               </dt>
               <dd className="mt-2 leading-relaxed text-neutral-700">
-                The holding company weighs opportunities across sectors. For
-                each investment, we examine ownership rights, financing needs
-                and downside risk, and define who will deliver the operating
-                plan and report progress.
+                Accountable leaders and thoughtful technology integration help
+                strengthen businesses and create enduring enterprise value.
               </dd>
             </div>
           </dl>
@@ -70,7 +66,7 @@ export function SectorGrid({ overview = false }: { overview?: boolean }) {
     >
       <div className="mx-auto max-w-5xl px-4 py-16 md:py-20">
         <h2 className="text-2xl font-semibold tracking-tight text-neutral-900 md:text-3xl">
-          Investment sectors
+          Investment Sectors
         </h2>
         <div className="mt-10 grid gap-x-12 gap-y-8 md:grid-cols-2">
           {brief.sectors.map(

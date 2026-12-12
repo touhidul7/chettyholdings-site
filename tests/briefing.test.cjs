@@ -27,7 +27,7 @@ function load(relative) {
   );
   return testModule.exports;
 }
-const { parseAndValidateRequest, SECTOR_OPTIONS } = load(
+const { parseAndValidateRequest, PARTNER_TYPE_OPTIONS, SECTOR_OPTIONS } = load(
   "lib/request/schema.ts",
 );
 const { sendIntroductionEmail } = load("lib/request/email.ts");
@@ -44,30 +44,56 @@ function validForm() {
     timeHorizon: "Long term",
   }).forEach(([k, v]) => form.set(k, v));
   form.append("sectors", SECTOR_OPTIONS[0]);
-  form.append("sectors", SECTOR_OPTIONS[6]);
+  form.append("sectors", SECTOR_OPTIONS[7]);
   return form;
 }
 
-test("briefing validation accepts optional message and preserves all seven-sector vocabulary", () => {
+test("briefing validation accepts optional fields and the holding-company interest option", () => {
   const result = parseAndValidateRequest(validForm());
   assert.equal(result.ok, true);
   assert.equal(result.data.name, "Review User");
   assert.equal(result.data.email, "review@example.invalid");
   assert.equal(result.data.message, "");
   assert.equal(result.data.sectors.length, 2);
-  assert.equal(SECTOR_OPTIONS.length, 7);
+  assert.equal(
+    result.data.sectors[1],
+    "Holding Company / Diversified Portfolio",
+  );
+  assert.equal(SECTOR_OPTIONS.length, 8);
 });
-test("briefing validation rejects omitted fields, bad email and unknown sectors", () => {
+test("briefing validation accepts omitted optional fields and empty sector selection", () => {
   const form = validForm();
   form.delete("organization");
+  form.delete("preferredRole");
+  form.delete("timeHorizon");
+  form.delete("sectors");
+  const result = parseAndValidateRequest(form);
+  assert.equal(result.ok, true);
+  assert.equal(result.data.organization, "");
+  assert.equal(result.data.preferredRole, "");
+  assert.equal(result.data.timeHorizon, "");
+  assert.deepEqual(result.data.sectors, []);
+});
+test("briefing validation rejects missing required fields, bad email and unknown options", () => {
+  const form = validForm();
+  form.delete("name");
+  form.delete("partnerType");
   form.set("email", "invalid");
   form.append("sectors", "Defence");
   const result = parseAndValidateRequest(form);
   assert.equal(result.ok, false);
-  for (const field of ["organization", "email", "sectors"])
+  for (const field of ["name", "partnerType", "email", "sectors"])
     assert.ok(result.fieldErrors[field]);
   const empty = parseAndValidateRequest(new FormData());
-  assert.equal(Object.keys(empty.fieldErrors).length, 7);
+  assert.deepEqual(Object.keys(empty.fieldErrors).sort(), [
+    "email",
+    "name",
+    "partnerType",
+  ]);
+  const invalidPartner = validForm();
+  invalidPartner.set("partnerType", "Unlisted partner");
+  assert.ok(parseAndValidateRequest(invalidPartner).fieldErrors.partnerType);
+  assert.ok(PARTNER_TYPE_OPTIONS.includes("Family office"));
 });
 test("briefing validation rejects oversized message and non-text sectors", () => {
   const form = validForm();

@@ -17,22 +17,22 @@ cp .env.example .env.local
 
 ## Commands
 
-| Command            | Purpose                |
-| ------------------ | ---------------------- |
-| `npm run dev`      | Local dev (Turbopack)  |
-| `npm run build`    | Production build       |
-| `npm run start`    | Run production server |
-| `npm run lint`     | ESLint                 |
-| `npm run format`   | Prettier write         |
-| `npm run format:check` | Prettier check     |
+| Command                | Purpose               |
+| ---------------------- | --------------------- |
+| `npm run dev`          | Local dev (Turbopack) |
+| `npm run build`        | Production build      |
+| `npm run start`        | Run production server |
+| `npm run lint`         | ESLint                |
+| `npm run format`       | Prettier write        |
+| `npm run format:check` | Prettier check        |
 
 ## Docs
 
-- **[`INTEGRATION-PLAN.md`](INTEGRATION-PLAN.md)** — next-phase integration roadmap (form, email, Cloudflare, CI, launch)  
-- **[`docs/DECISION-TREES/website-v1-spec.md`](docs/DECISION-TREES/website-v1-spec.md)** — product / IA / form / compliance decisions  
-- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — repo layout and boundaries  
-- **[`docs/DEV-GUIDE.md`](docs/DEV-GUIDE.md)** — env vars, deploy, and implementation checklist  
+- **[`INTEGRATION-PLAN.md`](INTEGRATION-PLAN.md)** — next-phase integration roadmap (form, email, Cloudflare, CI, launch)
+- **[`docs/DECISION-TREES/website-v1-spec.md`](docs/DECISION-TREES/website-v1-spec.md)** — product / IA / form / compliance decisions
+- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** — repo layout and boundaries
+- **[`docs/DEV-GUIDE.md`](docs/DEV-GUIDE.md)** — env vars, deploy, and implementation checklist
 
 ## Status
 
-Scaffold in place: routes, layout shell, taxonomy module, `robots.ts`, `sitemap.ts`, `llms.txt` route. **Introduction form** (Turnstile, email relay, PRG) is **not** implemented yet — see **INTEGRATION-PLAN**, spec, and DEV-GUIDE.
+The marketing routes and private briefing form (Turnstile, email relay, and redirect-after-submit) are implemented. Configure and verify the production inbox, sender, and Turnstile credentials before enabling submissions at launch; see **INTEGRATION-PLAN**, the spec, and **DEV-GUIDE**.

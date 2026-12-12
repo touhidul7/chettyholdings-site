@@ -1,64 +1,68 @@
 {
   "headline": "Long-term capital. Active ownership.",
-  "intro": "Chetty Holdings is a private investment and operating platform focused on acquiring, building and backing businesses where our direct involvement can improve the outcome. We work with family offices, private investors and institutional partners whose mandates align with the businesses we pursue and the way we intend to build them.",
-  "approach": "We begin by asking where our involvement can make a measurable difference. For established businesses and real assets, we examine cash flow, customer concentration, capital needs and downside scenarios. For earlier-stage opportunities, we look for evidence that the product works, that customers will pay or that a technical milestone can justify the next commitment. Before pursuing an investment, we assess the operating plan, who will be accountable for it and how progress should be reported to capital partners.",
-  "partnerships": "We welcome discussions with family offices, private investors and institutional partners seeking exposure to private operating businesses and selected real assets. An initial conversation covers your investment mandate, preferred role, time horizon and areas of interest. Where there is alignment, we can discuss the relevant opportunity, structure and diligence process privately.",
+  "intro": [
+    "Chetty Holdings is a privately held investment and operating company focused on acquiring, building and scaling businesses across North America.",
+    "We combine long-term capital, entrepreneurial leadership and hands-on operational expertise to create enduring enterprise value.",
+    "We partner with family offices, private investors and institutional capital providers who share our commitment to disciplined growth and aligned ownership."
+  ],
+  "approach": "We follow a repeatable model: acquire businesses with potential, deploy capital with discipline, install accountable leadership, integrate technology and build long-term enterprise value across multiple industries.",
+  "partnerships": "We work with family offices, private investors and institutional capital providers whose objectives align with our long-term ownership approach. Partnership discussions are confidential and begin with mandate, preferred role, time horizon and areas of interest.",
   "sectors": [
     {
-      "title": "Sports, Media & Live Entertainment",
-      "copy": "We believe lasting sports businesses are built around reasons for people to return: fans who follow a league, athletes who invest in their development, and sponsors who can see the value of reaching those audiences. We look for opportunities across leagues, live events, athlete development, sports facilities, media rights and sports intelligence. Chetty Holdings can bring operators and commercial partners together, build revenue through participation, sponsorship, media and licensing, and use attendance, utilization and renewal data to decide where expansion makes sense.",
+      "title": "Sports, Media & Entertainment",
+      "copy": "We pursue opportunities across professional sports, recreational leagues, athlete development, sports infrastructure and digital media. Our vision is to build an interconnected sports ecosystem that creates value through participation, intellectual property, technology and fan engagement.",
       "slug": "sports",
       "image": "/platform-imgs/sectors/sports.png",
       "imageAlt": "Football players competing during a game",
-      "thesis": "League rights and live events can earn across ticketing, media and sponsorship. Repeat attendance and sponsor renewals guide expansion."
+      "thesis": "We pursue opportunities across sports, athlete development, infrastructure and digital media, connecting participation, intellectual property, technology and fan engagement."
     },
     {
-      "title": "Real Estate & Property Operations",
-      "copy": "We believe real estate value is created through the day-to-day work of leasing, managing and improving properties. We look for acquisitions and operating partnerships where better property management, disciplined construction oversight or targeted improvements can strengthen cash flow. Chetty Holdings can help assess acquisition and financing terms, phase capital projects and track occupancy, net operating income and debt service against the original underwriting.",
+      "title": "Real Estate & Asset Management",
+      "copy": "We seek to acquire, develop and actively manage income-producing real estate. Our strategy combines disciplined acquisitions, property management, construction oversight and selective redevelopment to generate recurring income and long-term appreciation.",
       "slug": "real-estate",
       "image": "/platform-imgs/realestate.jpg",
       "imageAlt": "Modern commercial property",
-      "thesis": "Leasing, property management and construction oversight can improve operating income. We assess occupancy and debt service before committing to an acquisition."
+      "thesis": "We acquire, develop and actively manage income-producing real estate through disciplined acquisitions, property management and selective redevelopment."
     },
     {
-      "title": "Applied AI & Business Services",
-      "copy": "We see opportunity in specialized businesses that customers already depend on, from digital marketing and web services to accounting, advisory, technology and field services. Chetty Holdings can help source and integrate acquisitions, give operators better financial visibility, and apply automation where it improves a specific part of service delivery. We would judge those improvements by customer retention, turnaround time and operating margins.",
+      "title": "Artificial Intelligence & Business Services",
+      "copy": "We acquire and build professional service businesses where artificial intelligence, automation and shared infrastructure can improve productivity, expand margins and accelerate growth. Our objective is to modernize traditional industries through technology-enabled operations.",
       "slug": "business-services",
       "image": "/platform-imgs/sectors/business-services.jpg",
       "imageAlt": "Digital analytics dashboard",
-      "thesis": "Recurring service contracts can support selective acquisitions. We assess customer retention, margins and the work required to integrate each business."
+      "thesis": "We build professional service businesses using AI, automation and shared infrastructure to improve productivity, margins and growth."
     },
     {
-      "title": "Food & Consumer Packaged Goods",
-      "copy": "We believe enduring food businesses combine products people buy repeatedly with the ability to manufacture and distribute them reliably. That creates opportunities across branded foods, specialty ingredients, production and wholesale distribution. Chetty Holdings can help operators improve sourcing and production, build relationships with retailers and distributors, and use repeat orders, contribution margins and inventory turns to decide when to expand.",
+      "title": "Food & Consumer Brands",
+      "copy": "We invest in differentiated consumer brands, food manufacturers and distribution businesses with opportunities for geographic expansion, product innovation and operational consolidation.",
       "slug": "consumer",
       "image": "/platform-imgs/sectors/consumer.webp",
       "imageAlt": "Packaged food products prepared for market",
-      "thesis": "Repeat purchases matter when manufacturers can fill orders profitably. We examine retail demand, distribution costs and the cash tied up in inventory."
+      "thesis": "We invest in differentiated consumer brands, food manufacturers and distributors with opportunities to expand markets, innovate products and consolidate operations."
     },
     {
-      "title": "Life Sciences & Therapeutics",
-      "copy": "We believe therapeutic research can create lasting value when credible science addresses a clear unmet need. We look for programs where the quality of the evidence, the strength of the intellectual property and a realistic regulatory pathway justify further development. Chetty Holdings can bring in specialist advisors and strategic partners, evaluate licensing opportunities and tie funding decisions to defined research, regulatory or commercial milestones.",
+      "title": "Biotechnology & Life Sciences",
+      "copy": "We back emerging biotechnology companies developing novel therapeutics and proprietary intellectual property. Our approach emphasizes scientific validation, strategic partnerships and milestone-based capital deployment.",
       "slug": "life-sciences",
       "image": "/platform-imgs/sectors/life-sciences.png",
       "imageAlt": "Research sample being examined in a laboratory",
-      "thesis": "Research merits further capital when the evidence supports the next development milestone. We assess intellectual property, the regulatory pathway and licensing opportunities."
+      "thesis": "We back biotechnology companies developing novel therapeutics and proprietary IP, emphasizing scientific validation, partnerships and milestone-based capital."
     },
     {
-      "title": "Mobility Data & Road Intelligence",
-      "copy": "Reliable information about road conditions can help fleets, infrastructure operators and public agencies decide where to deploy people and resources. We see an opportunity in data products that offer dependable coverage and solve a recurring problem for paying customers. Chetty Holdings can connect developers with pilot partners, evaluate data quality and usage rights, and shape licensing models around what customers find valuable enough to pay for.",
+      "title": "Mobility & Data Intelligence",
+      "copy": "We support technologies that transform transportation and infrastructure data into actionable intelligence for governments, insurers, fleet operators and commercial enterprises.",
       "slug": "mobility",
       "image": "/platform-imgs/sectors/mobility.svg",
       "imageAlt": "Road network with connected data points",
-      "thesis": "Road data can serve fleets and public agencies through licensing. We look for reliable coverage, clear usage rights and pilots that demonstrate customer demand."
+      "thesis": "We support technologies that turn transportation and infrastructure data into actionable intelligence for public and commercial users."
     },
     {
-      "title": "Collectibles & Specialty Commerce",
-      "copy": "Collectibles markets attract committed buyers, yet reliable sourcing, inventory visibility and fulfillment can be uneven. We see room for businesses that make specialty transactions more dependable while improving the economics of each sale. Chetty Holdings can help develop supplier relationships and buyer channels, strengthen inventory and fulfillment controls, and track completed transactions, inventory margins and cash conversion before expanding into new categories.",
+      "title": "Digital Commerce & Collectibles",
+      "copy": "We pursue technology-enabled marketplaces and consumer platforms that bring greater accessibility, transparency and engagement to specialty commerce and collectible markets.",
       "slug": "collectibles",
       "image": "/platform-imgs/sectors/collectibles.svg",
       "imageAlt": "Curated collectible objects displayed for sale",
-      "thesis": "Specialty commerce depends on buying inventory well and reaching committed buyers. Completed sales, net margins and time to payment guide investment."
+      "thesis": "We pursue technology-enabled marketplaces that bring accessibility, transparency and engagement to specialty commerce and collectibles."
     }
   ]
 }

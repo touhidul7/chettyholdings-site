@@ -9,9 +9,10 @@ import { HomeIntroductionRequestSection } from "@/components/layout/home-introdu
 import { HomePeopleSection } from "@/components/layout/home-people-section";
 import { HomePartnershipSection } from "@/components/layout/home-partnership-section";
 import { IntroductionScrollEffects } from "@/components/layout/introduction-scroll-effects";
-import { IntroductionRequestLink } from "@/components/layout/introduction-request-link";
 import { HeroRadarBackdrop } from "@/components/layout/hero-radar-backdrop";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { HomeGlanceSection } from "@/components/layout/home-glance-section";
+import { PortfolioAdvantageSection } from "@/components/layout/portfolio-advantage-section";
 import {
   SITE_HEADER_HERO_TOP_CLASS,
   SiteHeader,
@@ -50,49 +51,31 @@ export default async function HomePage({
             <h1 className="mt-4 max-w-2xl text-4xl font-semibold tracking-tight text-neutral-50 [text-shadow:0_0_16px_rgb(18_18_20),0_0_32px_rgb(18_18_20),0_0_48px_rgb(18_18_20/0.88)] md:text-5xl">
               {brief.headline}
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-neutral-300 [text-shadow:0_0_14px_rgb(18_18_20),0_0_30px_rgb(18_18_20),0_0_44px_rgb(18_18_20/0.85)]">
-              {brief.intro}
-            </p>
-            <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-white px-4 py-2.5 text-sm font-medium text-neutral-900 hover:bg-neutral-100">
-              Request a Private Briefing
-            </IntroductionRequestLink>
+            <div className="mt-6 max-w-2xl space-y-4 text-base leading-relaxed text-neutral-300 [text-shadow:0_0_14px_rgb(18_18_20),0_0_30px_rgb(18_18_20),0_0_44px_rgb(18_18_20/0.85)] md:text-lg">
+              {brief.intro.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
             <a
               href="/platform"
-              className="ml-0 mt-5 block text-sm text-neutral-100 underline underline-offset-4"
+              className="mt-8 inline-block text-sm text-neutral-100 underline underline-offset-4"
             >
-              Explore Our Investment Approach
+              Explore Our Investment Philosophy
             </a>
           </div>
         </section>
+
+        <HomeGlanceSection />
 
         <InvestmentApproachSection />
 
         <SectorGrid overview />
 
-        <HomePartnershipSection />
-
-        <section className="border-t border-neutral-200 bg-white">
-          <div className="mx-auto max-w-5xl px-4 py-16 md:py-20">
-            <div className="mx-auto max-w-2xl text-center">
-              <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-700">
-                Introductions
-              </h2>
-              <p className="mt-5 text-2xl font-semibold tracking-tight text-neutral-900 md:text-3xl">
-                Share what you&apos;re working toward
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-neutral-700 md:text-lg">
-                Tell us about your mandate, timeline, and how you like to partner.
-                We read every submission and reply when there&apos;s a genuine fit—no
-                noise, no boilerplate.
-              </p>
-              <IntroductionRequestLink className="mt-10 inline-flex rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800">
-                Request a Private Briefing
-              </IntroductionRequestLink>
-            </div>
-          </div>
-        </section>
+        <PortfolioAdvantageSection />
 
         <HomePeopleSection />
+
+        <HomePartnershipSection />
 
         <HomeIntroductionRequestSection
           success={success}

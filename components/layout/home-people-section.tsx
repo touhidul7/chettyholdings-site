@@ -4,18 +4,16 @@ import Link from "next/link";
 export function HomePeopleSection() {
   return (
     <section className="border-t border-neutral-200 bg-neutral-50">
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-20">
+      <div className="mx-auto max-w-5xl px-4 py-16 md:py-20">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-10 lg:gap-14">
           <div className="min-w-0 md:basis-[30%] md:max-w-[22rem] lg:basis-[28%]">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-neutral-700">
               Leadership
             </h2>
-            <p className="mt-4 text-2xl font-semibold tracking-tight text-neutral-900 md:text-3xl">
-              Responsibility for each investment
-            </p>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-neutral-700 md:text-lg">
-              Our group blends deployment experience with company-building judgment—so
-              diligence stays grounded and portfolio support stays practical.
+              Our leadership brings together entrepreneurs, operators and
+              investment professionals with experience across acquisitions,
+              corporate finance, technology and business development.
             </p>
             <Link
               href="/people"
