@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function DisclosuresPage() {
   return (
     <PageShell>
-      <div className="mx-auto max-w-3xl px-4 pb-16 pt-36 md:pb-20 md:pt-44">
+      <div className="mx-auto max-w-5xl px-4 pb-16 pt-36 md:pb-20 md:pt-44">
         <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
           Disclosures
         </h1>
